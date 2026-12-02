@@ -29,37 +29,48 @@ client.once('ready', async () => {
   const logoPath = path.join(__dirname, '../assets/MOZZEX Trading Community Icon.png');
   const logo = new AttachmentBuilder(logoPath, { name: 'mozzex-logo.png' });
 
-  const embed = new EmbedBuilder()
-    .setColor(0xC0C0C0) // Luxury Platinum Silver
+  const headerEmbed = new EmbedBuilder()
+    .setColor(0xC0C0C0) // Platinum Silver
     .setAuthor({ name: 'MOZZEX CAPITAL • OFFICIAL DESK', iconURL: 'attachment://mozzex-logo.png' })
     .setTitle('🏛️ OFFICIAL INVESTMENT & SUPPORT DESK')
     .setThumbnail('attachment://mozzex-logo.png')
     .setDescription(
-      `Welcome to the **Mozzex Capital Client & Support Desk**.\n\n` +
-      `Our managing desk is run directly by founders **Claxy** & **Mozzari**. Whether you are funding an investment allocation, purchasing our proprietary trading e-books, or have account inquiries, select the appropriate option below to open a private ticket.\n\n` +
-      `────────────────────────────────────────`
-    )
-    .addFields(
-      {
-        name: '🚀 1. Managed Investment Allocation',
-        value: '• Hands-free capital pool ($10 to $1,000+)\n• Choose your duration (24h to 7d)\n• 100% principal back + 50% profit split\n• Dedicated personal live **FOMO tracking link**',
-        inline: false
-      },
-      {
-        name: '📚 2. Mozzex E-Books & Knowledge Library',
-        value: '• **Volume 1:** The Degen Starter Blueprint ($20)\n• **Volume 2:** The Anti-Scam & Rug Bible ($20)\n• **Volume 3:** Mastering FOMO & Copy Trading ($20)\n• **Complete 3-Book Trilogy Bundle:** **$35 USD**\n• Instant high-res PDF and Notion links delivered in your ticket.',
-        inline: false
-      },
-      {
-        name: '👑 3. Lifetime VIP Membership ($50 USD)',
-        value: '• **ALL 3 BOOKS INCLUDED FREE**\n• High-speed trading tools (Photon/BullX/Axiom presets)\n• 1-on-1 personal setup walkthrough with founders\n• Real-time VIP Alpha Calls channel access',
-        inline: false
-      },
-      {
-        name: '💳 Accepted Payment Methods',
-        value: '• **Crypto (0% Fee):** SOL, LTC, USDT, BTC\n• **Fiat (+10% Fee):** PayPal, Credit/Debit Cards, Apple Pay',
-        inline: false
-      }
+      `Welcome to the **Mozzex Capital Client & Support Desk**, run directly by founders **Claxy** & **Mozzari**.\n` +
+      `-# Select an option below to open a private, encrypted ticket with our team.`
+    );
+
+  const investEmbed = new EmbedBuilder()
+    .setColor(0x2B2D31)
+    .setDescription(
+      `### 🚀 1. Managed Investment Allocation\n` +
+      `> Hands-free capital pools from **$10 to $1,000+** with a **50/50 profit split**.\n` +
+      `• **Durations:** \`24h – 48h\` • \`3 – 5 Days\` • \`7 – 14 Days\`\n` +
+      `• **Payout:** 100% Principal Returned + 50% Net Profit\n` +
+      `• **Tracking:** Dedicated private live on-chain tracking link\n` +
+      `-# Protected by our strict 30% hard stop-loss floor`
+    );
+
+  const booksVipEmbed = new EmbedBuilder()
+    .setColor(0x2B2D31)
+    .setDescription(
+      `### 📚 2. Mozzex E-Books & Knowledge Library\n` +
+      `• **Vol. 1:** The Degen Starter Blueprint — \`$20\`\n` +
+      `• **Vol. 2:** The Anti-Scam & Rug Bible — \`$20\`\n` +
+      `• **Vol. 3:** Wallet Tracking & Copy Trading — \`$20\`\n` +
+      `• **Complete 3-Book Trilogy Bundle:** **\`$35 USD\`** *(Save $25)*\n\n` +
+      `### 👑 3. Lifetime VIP Membership — \`$50 USD\`\n` +
+      `• **ALL 3 E-BOOKS INCLUDED FREE**\n` +
+      `• High-speed Photon / BullX / Axiom presets & private RPCs\n` +
+      `• 1-on-1 personal setup walkthrough + VIP Alpha Calls\n` +
+      `-# One-time payment • No monthly subscriptions`
+    );
+
+  const paymentEmbed = new EmbedBuilder()
+    .setColor(0xC0C0C0)
+    .setDescription(
+      `### 💳 Accepted Payment Methods\n` +
+      `**Crypto (0% Fee):** \`SOL\` • \`LTC\` • \`USDT\` • \`BTC\`\n` +
+      `**Fiat (+10% Fee):** PayPal • Credit / Debit Cards • Apple Pay`
     )
     .setFooter({
       text: 'Mozzex Capital • Click a button below to open your private ticket',
@@ -86,7 +97,7 @@ client.once('ready', async () => {
       .setStyle(ButtonStyle.Secondary)
   );
 
-  await supportChannel.send({ embeds: [embed], components: [row], files: [logo] });
+  await supportChannel.send({ embeds: [headerEmbed, investEmbed, booksVipEmbed, paymentEmbed], components: [row], files: [logo] });
   console.log('✅ Updated #support-desk successfully!');
   process.exit(0);
 });

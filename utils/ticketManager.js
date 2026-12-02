@@ -120,7 +120,7 @@ async function handleTicketCreate(interaction, type = 'general') {
       instructions += `**📚 Mozzex Proprietary E-Books Order Desk:**\n\n` +
         `• **Book 1: "The Degen Starter Blueprint"** — **$20 USD**\n` +
         `• **Book 2: "The Anti-Scam & Rug Bible"** — **$20 USD**\n` +
-        `• **Book 3: "Mastering FOMO & Copy Trading"** — **$20 USD**\n` +
+        `• **Book 3: "Wallet Tracking & Copy Trading"** — **$20 USD**\n` +
         `• **Complete 3-Book Trilogy Bundle** — **$35 USD** *(Save $25)*\n` +
         `• **VIP Lifetime Pass (Best Value)** — **$50 USD** *(Gets all 3 books FREE + trading tools suite + alpha calls + 1-on-1 setup)*\n\n` +
         `**Please reply with:**\n` +
@@ -133,7 +133,7 @@ async function handleTicketCreate(interaction, type = 'general') {
         `• **Duration Term:** (24-48 Hours / 3-5 Days / 7 Days)\n` +
         `• **Deposit Method:** (SOL / LTC / USDT / BTC)\n` +
         `• **Your Payout Wallet:** (Address where principal + 50% profit returns)\n\n` +
-        `*Our managing partner will generate your private deposit address and set up your personal FOMO profile.*`;
+        `*Our managing partner will generate your private deposit address and set up your personal live on-chain tracking link.*`;
     } else {
       instructions += `**Please describe your inquiry with as much detail as possible:**\n` +
         `• If general support: State your question clearly.\n` +
@@ -141,7 +141,7 @@ async function handleTicketCreate(interaction, type = 'general') {
     }
 
     const embed = new EmbedBuilder()
-      .setColor(0xD4AF37) // Metallic Gold
+      .setColor(0xC0C0C0) // Platinum Silver
       .setTitle(`${typeTitle} #${ticketData.ticketNumber}`)
       .setDescription(instructions)
       .addFields(
