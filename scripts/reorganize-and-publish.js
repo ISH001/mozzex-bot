@@ -164,20 +164,13 @@ client.once('ready', async () => {
       .setURL('https://mozzex.zylgmart.com')
       .setThumbnail('attachment://mozzex-logo.png')
       .setDescription(
-        `Institutional on-chain wealth, managed capital allocations, and our 3-book trading trilogy — founded by **Claxy** *(CEO of Zylgmart.com, 500+ Vouches)* & **Mozzari**.\n\n` +
-        `**🔗 Direct Portal:** https://mozzex.zylgmart.com`
+        `Institutional on-chain wealth, managed capital allocations & trading library.\n\n` +
+        `🔗 **https://mozzex.zylgmart.com**`
       )
-      .addFields(
-        { name: '💎 Managed Capital', value: 'Hands-free pools from **$10 – $1,000+** with a **50/50 split** and **30% stop-loss floor**.', inline: true },
-        { name: '📚 Knowledge Vault', value: '3 proprietary trading e-books (**$20 each** or **$35 trilogy bundle**).', inline: true },
-        { name: '👑 Lifetime VIP', value: 'All 3 books free + pro tool presets + 1-on-1 setup (**$50 one-time**).', inline: true }
-      )
-      .setFooter({ text: 'Mozzex Capital  •  mozzex.zylgmart.com', iconURL: 'attachment://mozzex-logo.png' });
+      .setFooter({ text: 'Mozzex Capital  •  Founded by Claxy & Mozzari', iconURL: 'attachment://mozzex-logo.png' });
 
     const webRow = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setLabel('🌐 Open Official Website').setStyle(ButtonStyle.Link).setURL('https://mozzex.zylgmart.com/#invest'),
-      new ButtonBuilder().setLabel('💎 View Packages').setStyle(ButtonStyle.Link).setURL('https://mozzex.zylgmart.com/#packages'),
-      new ButtonBuilder().setLabel('📚 E-Books Vault').setStyle(ButtonStyle.Link).setURL('https://mozzex.zylgmart.com/ebooks/')
+      new ButtonBuilder().setLabel('🌐 Open Website').setStyle(ButtonStyle.Link).setURL('https://mozzex.zylgmart.com')
     );
     await chWebsite.send({ embeds: [webEmbed], components: [webRow], files: [createLogo()] });
     console.log('✅ Published #🌐・official-website');
