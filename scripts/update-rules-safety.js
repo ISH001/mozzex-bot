@@ -22,8 +22,10 @@ client.once('ready', async () => {
 
   // Purge old messages
   try {
-    const msgs = await rulesChannel.messages.fetch({ limit: 10 });
-    await rulesChannel.bulkDelete(msgs).catch(() => {});
+    const msgs = await rulesChannel.messages.fetch({ limit: 20 });
+    for (const [, m] of msgs) {
+      await m.delete().catch(() => {});
+    }
   } catch (e) {}
 
   const logoPath = path.join(__dirname, '../assets/server-logo.png');

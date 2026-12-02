@@ -83,10 +83,8 @@ client.once('ready', async () => {
   async function wipeChannel(ch) {
     try {
       const msgs = await ch.messages.fetch({ limit: 50 });
-      if (msgs.size > 0) {
-        await ch.bulkDelete(msgs, true).catch(async () => {
-          for (const [, m] of msgs) await m.delete().catch(() => {});
-        });
+      for (const [, m] of msgs) {
+        await m.delete().catch(() => {});
       }
     } catch (e) {}
   }
