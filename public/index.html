@@ -362,15 +362,43 @@
     @keyframes tabFadeSlide {
       0% {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(16px) scale(0.992);
+        filter: blur(4px);
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+        filter: blur(0);
       }
     }
     .tab-view:not(.hidden) {
-      animation: tabFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tabFadeSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Executive Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, #FFFFFF 60%, rgba(255,255,255,0.85) 100%);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+      transition: width 0.08s linear;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Smooth Scroll Reveal for Sections & Cards */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     button, a {
@@ -393,6 +421,45 @@
         display: flex !important;
       }
     }
+  
+    /* Animated FAQ Accordion (CSS Grid Row Transition) */
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+    .faq-item.open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+    .faq-arrow {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Inbuilt Glassmorphic Modal */
+    .mozzex-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mozzex-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mozzex-modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mozzex-modal.open .mozzex-modal-panel {
+      transform: translateY(0) scale(1);
+    }
   </style>
 </head>
 <body class="bg-grid-subtle relative text-gray-200">
@@ -401,11 +468,12 @@
   <canvas id="spotlight-canvas"></canvas>
 
   <!-- Sticky Navbar (Clean, Zero Emojis, Pure Luxury Typography) -->
-  <header class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08]">
+  <header id="main-header" class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08] transition-all duration-300">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       
       <!-- Top Left: ONLY Logo and MOZZEX CAPITAL -->
-      <a href="#invest" onclick="switchTab('invest')" class="flex items-center space-x-3.5 group cursor-pointer">
+      <a href="#invest" onclick="event.preventDefault(); switchTab('invest')" class="flex items-center space-x-3.5 group cursor-pointer">
         <div class="relative">
           <img src="/assets/server-logo.png?v=2" alt="Mozzex Capital Logo" class="w-10 h-10 rounded-xl border border-white/20 shadow-md group-hover:border-white/50 transition-all duration-300 object-cover">
           <div class="absolute inset-0 rounded-xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
@@ -780,274 +848,19 @@
         </div>
       </section>
 
-      <!-- PITCH 1: THE 3 CORE MASTER BOOKS (PURCHASE GATED) -->
-      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10 border-t border-white/10">
-        <div class="text-center mb-12">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            The 3 Core Master Books • Exclusive Desk Syllabus
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">
-            The Mozzex Knowledge Vault
-          </h2>
-          <p class="text-gray-400 text-sm max-w-2xl mx-auto mt-2 leading-relaxed">
-            Written by founders Claxy & Mozzari from years in the Solana trenches. Synthesizing over 100+ hours of on-chain research, top 100 FOMO trade forensics, and proven anti-rug tool configurations.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
-
-          <!-- Book 01 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 01</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">The Zero to Hero Memecoin Starter Blueprint</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">From Complete Beginner to Confident On-Chain Trader</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                The foundational handbook: Cold storage defense, burner wallet architecture, Raydium AMM bonding curves, 1m/5m chart movement analysis, the 2% bankroll rule, and the honest truth on why beginners should NOT use Axiom.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ The Concert Ticket Analogy for AMMs & bonding curves</div>
-                <div>✓ Cold storage & 3-Tier burner wallet architecture</div>
-                <div>✓ The Auction Scalper Analogy: slippage & MEV defense</div>
-                <div>✓ Why FOMO is superior to complex Axiom</div>
-                <div>✓ Curated "Who to Follow" Directory: Orangie, Rasmr, PFC</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 01 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
           </div>
-
-          <!-- Book 02 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 02</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">The Master Profit System & Risk Mastery</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">The Mathematical Formula to Become Truly Profitable</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                Stop round-tripping gains to zero. Master the Sacred 2x Initial Out rule, systematic scaling ladders (2x, 3.5x, 5x, 10x), the strict 30% stop-loss floor, moonbagging generational narratives, and Friday cashouts.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ Breaking the round-trip dopamine trap</div>
-                <div>✓ The Sacred 2x Initial Out rule (100% risk-free)</div>
-                <div>✓ Systematic profit scaling ladders (2x, 3.5x, 5x, 10x)</div>
-                <div>✓ Strict 30% stop-loss capital floor</div>
-                <div>✓ How to safely track the FOMO Top 100 Leaderboard</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 02 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Book 03 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 03</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">Trench Warfare & The Anti-Scam Tool Arsenal</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">BubbleMaps, LarpCheck, Glint & DexScreener</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                Pro combat intelligence: BubbleMaps bundle unmasking ("concentrated bubbles = DO NOT BUY"), LarpCheck.app dev forensics, Glint.trade sub-second execution, J7Tracker narrative discovery, and the Orangie/Rasmr/PFC alpha playbook.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ BubbleMaps: "Big concentrated bubbles = DO NOT BUY"</div>
-                <div>✓ LarpCheck.app: Auditing serial rug devs in 15s</div>
-                <div>✓ Glint.trade: Sub-second private mempool routing</div>
-                <div>✓ Master Playbooks: Orangie, Rasmr & PFC Alpha Frameworks</div>
-                <div>✓ 60-Second Go / No-Go pre-flight combat checklist</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 03 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
-          </div>
-  
-        </div>
-
-
-        <!-- 3-Book Master Trilogy Bundle Banner (51+ Pages) -->
-        <div class="luxury-card rounded-3xl p-8 sm:p-12 border-2 border-white/30 text-center relative overflow-hidden bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-transparent shadow-2xl mt-8">
-          <div class="inline-block px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest text-white mb-3">
-            BEST VALUE • 3-BOOK TRILOGY BUNDLE • SAVE $25
-          </div>
-          <h3 class="text-3xl sm:text-4xl font-sora font-extrabold text-white mt-1 mb-2">
-            The Complete On-Chain Trilogy Compendium
-          </h3>
-          <p class="text-gray-300 text-xs sm:text-sm max-w-2xl mx-auto mb-6 leading-relaxed">
-            Get all 3 master volumes (<strong>exactly 30 pages each, 90 pages total</strong>) in matching executive silver, black & white layout. Includes both PDF & Word (.docx) editions with Orangie, Rasmr & PFC video study breakdowns and FOMO Top 100 Leaderboard forensics.
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-4 rounded-xl font-sora font-extrabold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] transition shadow-xl shadow-white/10 flex items-center justify-center space-x-2">
-              <span>Order 3-Book Trilogy ($35 USD)</span>
-              <span class="text-gray-500 line-through text-[11px] font-normal">$60</span>
-            </a>
-          </div>
-          <div class="text-[10px] font-mono text-gray-400 text-center mt-3">
-            ✓ Instant private delivery of all 3 PDFs + Word (.docx) documents (90 Pages Total) in your private Discord ticket
-          </div>
-        </div>
-  
-      </section>
-
-      <!-- PITCH 2: LIFETIME VIP MEMBERSHIP PASS ($50 USD) -->
-      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10 border-t border-white/10">
-        <div class="luxury-card rounded-3xl p-8 sm:p-12 border-2 border-white/35 shadow-2xl relative overflow-hidden">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <span class="px-3 py-1 rounded-full silver-badge text-[10px] font-mono uppercase tracking-wider">
-                ONE-TIME PAYMENT • LIFETIME ACCESS • NO SUBSCRIPTIONS EVER
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-sora font-extrabold text-white mt-3">
-                Mozzex VIP Lifetime Pass
-              </h2>
-              <p class="text-gray-400 text-sm mt-1 max-w-xl">
-                Want to trade yourself? Get our private trench tools, anti-rug scanners, real-time coin calls & direct 1-on-1 mentorship with founders Claxy & Mozzari for life.
-              </p>
-            </div>
-            <div class="text-left md:text-right flex-shrink-0">
-              <div class="text-4xl font-sora font-extrabold text-white">$50 <span class="text-sm font-normal text-gray-400">USD</span></div>
-              <div class="text-xs text-gray-300 font-mono mt-1">✓ Includes All 3 Master Books Free ($60 Value)</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition">
-              <div class="flex items-center space-x-2 text-white font-sora font-bold text-xs mb-1.5">
-                <span class="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center text-[10px] font-mono">✓</span>
-                <span>All 3 Master Books Included FREE ($60 Value)</span>
-              </div>
-              <p class="text-[11px] text-gray-400 leading-relaxed">Official publication-ready PDFs for all 3 master volumes plus the 51-Page Grand Master Compendium.</p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition">
-              <div class="flex items-center space-x-2 text-white font-sora font-bold text-xs mb-1.5">
-                <span class="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center text-[10px] font-mono">✓</span>
-                <span>Axiom Best Trenching Setup</span>
-              </div>
-              <p class="text-[11px] text-gray-400 leading-relaxed">Our private configuration tuned to scan tokens fast and find winning runners early in the trenches.</p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition">
-              <div class="flex items-center space-x-2 text-white font-sora font-bold text-xs mb-1.5">
-                <span class="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center text-[10px] font-mono">✓</span>
-                <span>Private Anti-Rug Protection Tools</span>
-              </div>
-              <p class="text-[11px] text-gray-400 leading-relaxed">Contract scanners checking liquidity and developer code so you never get trapped or honeypotted.</p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition">
-              <div class="flex items-center space-x-2 text-white font-sora font-bold text-xs mb-1.5">
-                <span class="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center text-[10px] font-mono">✓</span>
-                <span>Direct Founder Mentorship</span>
-              </div>
-              <p class="text-[11px] text-gray-400 leading-relaxed">Founders Claxy & Mozzari personally help you set up wallets, trading tools, and the FOMO platform 1-on-1.</p>
-            </div>
-          </div>
-
-          <!-- Highlighted Founder Direct Line Callout -->
-          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/20 text-center mb-8">
-            <div class="text-xs font-sora font-semibold text-white">
-              Private 1-on-1 Founder Line: <span class="text-gray-300 font-normal">Both Claxy & Mozzari are personally active in your private Discord ticket to ensure your setup is bulletproof.</span>
-            </div>
-          </div>
-
-          <div class="text-center">
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full sm:w-auto inline-block px-10 py-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 transition shadow-xl shadow-white/10">
-              Claim Lifetime VIP Pass ($50)
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- PITCH 3: MANAGED CAPITAL ALLOCATION OVERVIEW -->
-      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10 border-t border-white/10">
-        <div class="text-center mb-12">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            Hands-Free Execution Desks
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">
-            Managed Capital Pools
-          </h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-2">
-            Prefer not to trade yourself? Allocate capital and let our desk execute. 50/50 profit split, strict stop-loss rules, and client cashout autonomy.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div class="luxury-card rounded-2xl p-5 text-center">
-            <div class="text-[10px] font-mono uppercase text-gray-400">STARTER</div>
-            <div class="text-xl font-sora font-bold text-white mt-1">$10 – $100</div>
-            <div class="text-[11px] text-gray-400 mt-2">Test desk execution</div>
-          </div>
-          <div class="luxury-card rounded-2xl p-5 text-center">
-            <div class="text-[10px] font-mono uppercase text-gray-400">GROWTH</div>
-            <div class="text-xl font-sora font-bold text-white mt-1">$100 – $500</div>
-            <div class="text-[11px] text-gray-400 mt-2">Multi-trade diversification</div>
-          </div>
-          <div class="luxury-card rounded-2xl p-5 text-center border border-white/30">
-            <div class="text-[10px] font-mono uppercase text-white font-bold">PRO DESK</div>
-            <div class="text-xl font-sora font-bold text-white mt-1">$500 – $1,000</div>
-            <div class="text-[11px] text-gray-300 mt-2">Dedicated trade channel</div>
-          </div>
-          <div class="luxury-card rounded-2xl p-5 text-center">
-            <div class="text-[10px] font-mono uppercase text-gray-400">WHALE</div>
-            <div class="text-xl font-sora font-bold text-white mt-1">$1,000+</div>
-            <div class="text-[11px] text-gray-400 mt-2">Direct line with founders</div>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <button onclick="switchTab('packages')" class="px-8 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 hover:border-white transition">
-            View Full Package Details & Allocations →
-          </button>
-        </div>
-      </section>
-    </div>
 
     <!-- ========================================== -->
     <!-- TAB 2: MANAGED PACKAGES                    -->
     <!-- ========================================== -->
-    <div id="view-packages" class="tab-view hidden">
+    <div id="view-packages" class="tab-view border-t border-white/10">
       <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-16">
           <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
             Hands-Free Tiers
           </span>
           <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">Managed Investment Packages</h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">Choose the tier that fits your budget. Every package includes a personal live FOMO tracking link.</p>
+          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">Choose the tier that fits your budget. Every package includes a personal live on-chain tracking link.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1079,7 +892,7 @@
               <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 02</div>
               <h3 class="text-2xl font-sora font-extrabold text-white mt-1">Growth</h3>
               <div class="mt-4 mb-6">
-                <span class="text-3xl font-sora font-bold text-white">$30 - $75</span>
+                <span class="text-3xl font-sora font-bold text-white">$30 - $100</span>
                 <span class="text-xs text-gray-400 font-mono block mt-1">3 - 5 Days Term</span>
               </div>
               <div class="space-y-2 text-xs border-t border-white/10 pt-4">
@@ -1102,7 +915,7 @@
               <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 03</div>
               <h3 class="text-2xl font-sora font-extrabold text-white mt-1">Pro Desk</h3>
               <div class="mt-4 mb-6">
-                <span class="text-3xl font-sora font-bold text-white">$100 - $250</span>
+                <span class="text-3xl font-sora font-bold text-white">$150 - $250</span>
                 <span class="text-xs text-gray-400 font-mono block mt-1">5 - 7 Days Term</span>
               </div>
               <div class="space-y-2 text-xs border-t border-white/10 pt-4">
@@ -1114,7 +927,7 @@
               </div>
             </div>
             <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center block shadow-lg shadow-white/10">
-              Start Pro ($100+)
+              Start Pro ($150+)
             </a>
           </div>
 
@@ -1145,7 +958,7 @@
 
     <!-- ========================================== -->
     <!-- TAB 3: THE 3 CORE MASTER BOOKS (PURCHASE GATED) -->
-    <div id="view-books" class="tab-view hidden">
+    <div id="view-books" class="tab-view border-t border-white/10">
       <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
           <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
@@ -1290,7 +1103,7 @@
 
     <!-- TAB 4: LIFETIME VIP MEMBERSHIP ($50 USD)   -->
     <!-- ========================================== -->
-    <div id="view-vip" class="tab-view hidden">
+    <div id="view-vip" class="tab-view border-t border-white/10">
       <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
         <div class="luxury-card rounded-3xl p-8 sm:p-14 border-2 border-white/35 shadow-2xl relative overflow-hidden">
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
@@ -1352,132 +1165,51 @@
     <!-- ========================================== -->
     <!-- TAB 5: ABOUT US                            -->
     <!-- ========================================== -->
-    <div id="view-about" class="tab-view hidden">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10">
-        <div class="text-center mb-16">
+    <div id="view-about" class="tab-view border-t border-white/10">
+      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+        <div class="text-center mb-10">
           <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
             Who We Are
           </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">About Mozzex Capital</h2>
-          <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
-            Hands-free trading with strict risk discipline. Founded by Claxy & Mozzari.
+          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">
+            Meet the Founders
+          </h2>
+          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-2">
+            Two specialized desks — macro narrative scouting &amp; agile trench execution — built on transparent on-chain discipline.
           </p>
         </div>
 
-        <div class="luxury-card rounded-3xl p-8 sm:p-12 border border-white/20 mb-12">
-          <div class="max-w-3xl mx-auto text-center sm:text-left">
-            <h3 class="text-2xl font-sora font-bold text-white mb-4">Our Core Philosophy</h3>
-            <p class="text-gray-300 text-sm leading-relaxed mb-4">
-              The on-chain memecoin market can be very profitable, but more than 95% of people lose money due to emotional panic selling, scam tokens, and bad entries.
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="luxury-card rounded-2xl p-6 border border-white/15 hover:border-white/35 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-black font-mono text-[10px] font-bold uppercase">Co-Founder • Macro</span>
+              <a href="https://zylgmart.com" target="_blank" class="text-[11px] font-mono text-gray-300 hover:text-white underline">Zylgmart.com ↗</a>
+            </div>
+            <h3 class="text-xl font-sora font-extrabold text-white">Claxy</h3>
+            <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+              Founder &amp; CEO of <strong>Zylgmart.com</strong> (operating since 2024 with <strong>$10,000+ net sales</strong> &amp; <strong>500+ verified vouches</strong>). Leads macro narrative scouting and large capital allocations ($250–$1,000+).
             </p>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              <strong>Mozzex Capital was founded to fix that.</strong> You don't need to stare at charts all day or guess. We trade on your behalf using strict rules and market experience. Every trade is tracked live on the FOMO trading platform, we cut bad trades at our 30% stop-loss to protect your funds, and we split net profits 50/50.
+          </div>
+
+          <div class="luxury-card rounded-2xl p-6 border border-white/15 hover:border-white/35 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-mono text-[10px] font-bold uppercase">Co-Founder • Trenches</span>
+              <span class="text-[11px] font-mono text-gray-400">On-Chain Execution</span>
+            </div>
+            <h3 class="text-xl font-sora font-extrabold text-white">Mozzari</h3>
+            <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+              Trench warfare &amp; small-account specialist. Leads high-speed early-stage memecoin entries, anti-rug contract auditing, and scaling starter/growth pools ($10–$100).
             </p>
           </div>
         </div>
 
-        <!-- Verified Trust & Track Record Banner -->
-        <div class="luxury-card rounded-3xl p-8 sm:p-10 border-2 border-white/20 mb-14 bg-gradient-to-r from-white/[0.08] via-white/[0.03] to-transparent relative overflow-hidden shadow-2xl">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full silver-badge text-[10px] font-mono uppercase tracking-widest text-white mb-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
-                <span>VERIFIED REPUTATION • ACTIVE SINCE 2024</span>
-              </div>
-              <h3 class="text-2xl sm:text-3xl font-sora font-extrabold text-white mt-1">
-                Backed by Proven Commercial Trust
-              </h3>
-              <p class="text-gray-300 text-xs sm:text-sm max-w-2xl mt-2 leading-relaxed">
-                Mozzex Capital is co-founded by <strong>Claxy</strong>, Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold hover:text-gray-200">Zylgmart.com</a>. Operating continuously since 2024 with over <strong>$10,000+ USD in net sales</strong> and <strong>500+ verified customer vouches</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>), our desk brings institutional reliability and accountability to crypto trading.
-              </p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full md:w-auto">
-              <a href="https://zylgmart.com" target="_blank" class="px-5 py-3 rounded-xl bg-white text-black font-sora font-bold text-xs uppercase tracking-wider hover:bg-slate-100 transition text-center shadow-lg shadow-white/10">
-                Visit Zylgmart.com ↗
-              </a>
-              <a href="https://discord.gg/zylgmart" target="_blank" class="px-5 py-3 rounded-xl border border-white/20 text-white font-sora font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition text-center">
-                Zylgmart Discord (500+ Vouches) ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Founders Grid -->
-        <div class="mb-14">
-          <div class="text-center mb-10">
-            <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Leadership & Desk Allocation</span>
-            <h3 class="text-3xl font-sora font-bold text-white mt-1">Meet the Founders</h3>
-            <p class="text-gray-400 text-xs max-w-xl mx-auto mt-2">
-              A specialized dual-desk dynamic: Claxy manages macro narratives and large-amount allocations, while Mozzari leads agile trench sniping and small-amount growth.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <!-- Founder 1: Claxy -->
-            <div class="luxury-card rounded-2xl p-7 border border-white/15 hover:border-white/40 transition">
-              <div class="flex items-center space-x-4 mb-5">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/20 to-black border border-white/30 flex items-center justify-center font-sora font-extrabold text-xl text-white shadow-md flex-shrink-0">
-                  C
-                </div>
-                <div>
-                  <div class="flex items-center space-x-2">
-                    <div class="font-sora font-extrabold text-white text-lg">Claxy</div>
-                    <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-white/15 text-white border border-white/20">CEO @ ZYLGMART</span>
-                  </div>
-                  <div class="text-xs text-gray-400 font-mono uppercase tracking-wider mt-0.5">Founder • Large Capital Allocations & Macro Narratives</div>
-                </div>
-              </div>
-              <div class="space-y-3 text-xs text-gray-300 leading-relaxed">
-                <p>
-                  <strong>Founder & CEO of Zylgmart.com:</strong> Trusted business owner with over <strong>$10,000+ USD in net verified sales</strong> and <strong>500+ customer vouches</strong> since 2024 (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>). Claxy provides the operational trust, treasury management, and client safety backbone for Mozzex Capital.
-                </p>
-                <p>
-                  <strong>Desk Specialty — Big Amount Trades & Narrative Scouting:</strong> Claxy personally leads large-amount allocations ($250 to $1,000+). He scouts early macro meta shifts, liquidity inflows, and high-conviction runner setups, managing larger capital pools with strict mathematical draw-down floors.
-                </p>
-              </div>
-            </div>
-
-            <!-- Founder 2: Mozzari -->
-            <div class="luxury-card rounded-2xl p-7 border border-white/15 hover:border-white/40 transition">
-              <div class="flex items-center space-x-4 mb-5">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/20 to-black border border-white/30 flex items-center justify-center font-sora font-extrabold text-xl text-white shadow-md flex-shrink-0">
-                  M
-                </div>
-                <div>
-                  <div class="font-sora font-extrabold text-white text-lg">Mozzari</div>
-                  <div class="text-xs text-gray-400 font-mono uppercase tracking-wider mt-0.5">Co-Founder • Trench Warfare & Small Capital Growth</div>
-                </div>
-              </div>
-              <div class="space-y-3 text-xs text-gray-300 leading-relaxed">
-                <p>
-                  <strong>Desk Specialty — Small Amount Trades & Agile Capital:</strong> Mozzari specializes in smaller capital tiers ($10 to $100), operating directly in the high-speed on-chain trenches where lightning timing, contract verification, and agility produce high percentage returns.
-                </p>
-                <p>
-                  <strong>Forensics & Micro-Cap Sniping:</strong> Expert in unmasking bundled dev snipers, filtering out honeypots in under 60 seconds, and safely compounding starter balances while enforcing strict 30% stop-losses so clients never lose their principal.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4 Pillars of Mozzex Capital -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="luxury-card p-6 rounded-2xl">
-            <div class="text-white font-mono text-base font-bold mb-2">01. Live Proof</div>
-            <p class="text-xs text-gray-400 leading-relaxed">Every single trade entry, contract address, and exit is verified directly on-chain with Solscan transaction signatures shared in your private Discord ticket.</p>
-          </div>
-          <div class="luxury-card p-6 rounded-2xl">
-            <div class="text-white font-mono text-base font-bold mb-2">02. 50/50 Split</div>
-            <p class="text-xs text-gray-400 leading-relaxed">We only earn when you earn. Zero management fees, zero hidden percentage cuts.</p>
-          </div>
-          <div class="luxury-card p-6 rounded-2xl">
-            <div class="text-white font-mono text-base font-bold mb-2">03. Stop-Loss Floor</div>
-            <p class="text-xs text-gray-400 leading-relaxed">Strict mathematical limits per trade prevent portfolio drawdowns and preserve client principal.</p>
-          </div>
-          <div class="luxury-card p-6 rounded-2xl">
-            <div class="text-white font-mono text-base font-bold mb-2">04. Direct Access</div>
-            <p class="text-xs text-gray-400 leading-relaxed">Speak directly with Claxy & Mozzari inside encrypted private Discord tickets 24/7.</p>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="openModal('modal-about')" class="px-6 py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition">
+            Know More About Us →
+          </button>
+          <a href="https://discord.gg/zylgmart" target="_blank" class="px-6 py-3 rounded-xl font-sora font-semibold text-xs uppercase tracking-wider border border-white/20 text-white hover:border-white/50 hover:bg-white/[0.06] transition">
+            500+ Verified Vouches ↗
+          </a>
         </div>
       </section>
     </div>
@@ -1485,107 +1217,23 @@
     <!-- ========================================== -->
     <!-- TAB 6: TERMS & CONDITIONS                  -->
     <!-- ========================================== -->
-    <div id="view-terms" class="tab-view hidden">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            Legal Framework & Dispute Protection
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-4 tracking-tight">
-            Terms of Service & Risk Disclosure
-          </h2>
-          <p class="text-gray-400 text-sm max-w-2xl mx-auto mt-3">
-            Please read these terms carefully. By participating in Mozzex Capital pools, purchasing e-books, or using our tools, you agree to be bound by these binding terms.
-          </p>
-        </div>
-
-        <div class="space-y-6 text-xs text-gray-300 leading-relaxed">
-
-          <!-- Section 1 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">1. Discretionary On-Chain Execution & Pool Authority</h3>
-            <p>
-              By depositing capital into any Mozzex Capital package (Starter, Growth, Pro, Whale), the client expressly authorizes Mozzex Capital, its founders (Claxy & Mozzari), and assigned execution desks to execute on-chain spot, liquidity pool, and token swap transactions on decentralized exchanges (DEXs) including but not limited to Raydium, Pump.fun, and Meteora on the client's behalf. Mozzex Capital does not custody fiat currency; all allocations are handled via supported cryptocurrencies or authorized conversion gateways.
+    <div id="view-terms" class="tab-view border-t border-white/10">
+      <section class="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+        <div class="luxury-card rounded-3xl p-7 sm:p-10 border border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span class="px-3 py-1 rounded-full silver-badge text-[10px] font-mono uppercase tracking-widest">
+              Legal &amp; Risk Disclosure
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-sora font-extrabold text-white mt-3">
+              Terms &amp; Conditions
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1.5 max-w-xl leading-relaxed">
+              Discretionary on-chain execution, strict 30% stop-loss floor, non-guarantee of returns, and Discord ticket dispute resolution.
             </p>
           </div>
-
-          <!-- Section 2 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">2. Absolute Non-Guarantee of Trading Profits</h3>
-            <p class="mb-3">
-              <strong>Mozzex Capital makes NO representation, warranty, or guarantee of positive financial returns.</strong>
-            </p>
-            <p>
-              The cryptocurrency and decentralized memecoin markets are inherently volatile, speculative, and subject to rapid price fluctuations, developer liquidity withdrawals, network latency, and smart contract anomalies. Past performance, historical profit rates, or simulated estimations shown on this site do not guarantee future performance. Client acknowledges that all crypto trading involves financial risk.
-            </p>
-          </div>
-
-          <!-- Section 3 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">3. Capital Protection & Stop-Loss Floor</h3>
-            <p class="mb-3">
-              Client explicitly acknowledges and agrees that in adverse market conditions, developer rug-pulls, or momentum reversals, <strong>Mozzex Capital operates with a strict stop-loss cut threshold (cutting losses at approximately 30%)</strong>.
-            </p>
-            <p>
-              In the event that an allocation incurs losses, the desk will liquidate the position to preserve approximately 70% of the client's initial principal capital. Client confirms that this risk mitigation threshold does NOT constitute negligence, breach of duty, or financial default by Mozzex Capital.
-            </p>
-          </div>
-
-          <!-- Section 4 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">4. Client Profit Cashout Discretion</h3>
-            <p>
-              When a managed allocation is in profit, the client maintains full autonomy to request immediate cashout or continuation. Upon receiving client cashout confirmation via their Discord ticket, Mozzex Capital will calculate the net realized profit, deduct the 50% performance fee, and disburse 100% of the client's principal plus their 50% net profit share to the payout wallet specified by the client.
-            </p>
-          </div>
-
-          <!-- Section 5 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">5. Limitation of Liability</h3>
-            <p class="mb-3">
-              To the fullest extent permitted by applicable law, Mozzex Capital, Claxy, Mozzari, and its affiliates shall NOT be held liable for any indirect, special, incidental, punitive, or consequential damages, including loss of profits, loss of data, or blockchain network failures.
-            </p>
-            <p>
-              <strong>The maximum cumulative liability of Mozzex Capital for any dispute or claim arising from any allocation shall strictly NOT exceed the actual principal deposited by the client for that specific allocation.</strong>
-            </p>
-          </div>
-
-          <!-- Section 6 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">6. Mandatory Informal Dispute Resolution via Discord Support Desk</h3>
-            <p class="mb-3">
-              In the event of any disagreement, inquiry, or potential dispute, the client agrees that they <strong>MUST first open a private support ticket in the official Mozzex Capital Discord server (#support-desk)</strong> and attempt in good faith to resolve the matter directly with founders Claxy & Mozzari.
-            </p>
-            <p>
-              Both parties agree to a mandatory 30-day informal negotiation period before initiating any external legal proceedings. Any attempt to file public defamation, harassment, or frivolous claims without completing informal dispute resolution constitutes a material breach of this agreement.
-            </p>
-          </div>
-
-          <!-- Section 7 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">7. Strict Anti-Chargeback & Fraud Policy</h3>
-            <p class="mb-3">
-              Cryptocurrency transactions deployed on-chain are irreversible and immutable. Clients who utilize third-party fiat gateways (PayPal, Debit/Credit Card, Apple Pay) explicitly agree that all payments are final once credited to an allocation or digital book delivery.
-            </p>
-            <p>
-              <strong>Filing a fraudulent chargeback, payment dispute, or reversal request through PayPal or credit card issuers is strictly prohibited.</strong> Any user who initiates an unauthorized chargeback will be permanently blacklisted, have all pending payouts forfeited, and their wallet address, IP, and contact credentials submitted to global crypto fraud databases and relevant merchant collections.
-            </p>
-          </div>
-
-          <!-- Section 8 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-8 border border-white/15">
-            <h3 class="text-base font-sora font-bold text-white mb-2">8. Digital Product & E-Book Delivery Terms</h3>
-            <p>
-              All purchases of proprietary Mozzex E-Books (Volume 01, Volume 02, Volume 03, or Master Trilogy Bundle) and Lifetime VIP Passes are intangible digital goods. Upon delivery of PDF download links or Notion workspaces inside the client's private Discord ticket, all sales are complete and non-refundable.
-            </p>
-          </div>
-
-        </div>
-
-        <div class="text-center mt-12">
-          <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="inline-block px-8 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition shadow-lg shadow-white/10">
-            I Understand & Agree • Enter Discord
-          </a>
+          <button type="button" onclick="openModal('modal-terms')" class="flex-shrink-0 w-full md:w-auto px-7 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition">
+            Open Terms &amp; Conditions →
+          </button>
         </div>
       </section>
     </div>
@@ -1593,7 +1241,7 @@
     <!-- ========================================== -->
     <!-- TAB 7: PAYMENTS & FAQ                      -->
     <!-- ========================================== -->
-    <div id="view-faq" class="tab-view hidden">
+    <div id="view-faq" class="tab-view border-t border-white/10">
       <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
         
         <!-- Payment Methods & Fee Policy -->
@@ -1659,41 +1307,95 @@
           </div>
         </div>
 
-        <!-- FAQ Section -->
+        <!-- FAQ Section (Animated Accordion) -->
         <div class="text-center mb-10">
           <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Got Questions?</span>
           <h3 class="text-3xl font-sora font-bold text-white mt-1">Frequently Asked Questions</h3>
         </div>
 
-        <div class="space-y-4 max-w-3xl mx-auto">
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">Do you guarantee trading profit?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">No. We do NOT guarantee profit. Anyone promising guaranteed crypto returns is scamming. What we guarantee is disciplined execution, a strict stop-loss floor, and 100% live on-chain transparency on FOMO.</p>
+        <div class="space-y-3 max-w-3xl mx-auto">
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">Do you guarantee trading profit?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  No. We do NOT guarantee profit. Anyone promising guaranteed crypto returns is scamming. What we guarantee is disciplined execution, a strict stop-loss floor, and 100% live on-chain transparency.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">What happens if a trade experiences a loss?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">We always cut the trade at our maximum 30% stop-loss floor to protect capital. Unlike emotional retail traders who hold dumping tokens down to zero, our desk executes cold risk cuts so your portfolio survives.</p>
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">What happens if a trade experiences a loss?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  We always cut the trade at our maximum 30% stop-loss floor to protect capital. Unlike emotional retail traders who hold dumping tokens down to zero, our desk executes cold risk cuts so your portfolio survives.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">Can I choose when to cash out my profits?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">Yes. Whenever your allocation is in profit, you can instruct the desk to cash out immediately (receive 100% principal + 50% net profit share) or instruct us to continue trading to target higher runs.</p>
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">Can I choose when to cash out my profits?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  Yes. Whenever your allocation is in profit, you can instruct the desk to cash out immediately (receive 100% principal + 50% net profit share) or instruct us to continue trading to target higher runs.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">Who runs Mozzex Capital and why is your desk trusted?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">Mozzex Capital was co-founded by <strong>Claxy</strong> and <strong>Mozzari</strong>. Claxy is the Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, an established digital brand operating continuously since 2024 with over <strong>$10,000+ USD in net sales</strong> and <strong>500+ verified customer vouches</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>). Claxy scouts macro narratives and manages large allocations ($250 to $1K+), while Mozzari leads trench execution and scales small accounts ($10 to $100).</p>
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">Who runs Mozzex Capital and why is your desk trusted?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  Mozzex Capital was co-founded by <strong>Claxy</strong> and <strong>Mozzari</strong>. Claxy is the Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, operating since 2024 with over <strong>$10,000+ USD in net sales</strong> and <strong>500+ verified customer vouches</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>). Claxy manages macro allocations ($250–$1K+), while Mozzari leads trench execution ($10–$100).
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">How do I track my trades without complex account setups?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">You do not need to configure or manage individual accounts. When you open an allocation in a private Discord ticket, our desk executes hands-free on your behalf and shares live on-chain Solscan transaction signatures, token contracts, and entry/exit updates directly in your ticket with 100% auditable transparency.</p>
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">How do I track my trades without complex account setups?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  When you open an allocation in a private Discord ticket, our desk executes hands-free on your behalf and shares live on-chain Solscan transaction signatures, token contracts, and entry/exit updates directly in your ticket with 100% auditable transparency.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="luxury-card rounded-2xl p-6 border border-white/10">
-            <h4 class="font-sora font-bold text-white text-sm">How do I get started right now?</h4>
-            <p class="text-gray-400 text-xs mt-2 leading-relaxed">Click any "Enter Discord" button, head over to <code class="text-white">#support-desk</code>, and click <strong>[ Deposit / Start Investment ]</strong> or <strong>[ Buy E-Books ]</strong> to open a private ticket with founders Claxy & Mozzari.</p>
+          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
+              <span class="font-sora font-bold text-white text-sm">How do I get started right now?</span>
+              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
+                  Click any "Enter Discord" button, head over to <code class="text-white">#support-desk</code>, and click <strong>[ Deposit / Start Investment ]</strong> or <strong>[ Buy E-Books ]</strong> to open a private ticket with founders Claxy &amp; Mozzari.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1701,6 +1403,77 @@
     </div>
 
   </main>
+
+  <!-- INBUILT MODAL: ABOUT MOZZEX CAPITAL -->
+  <div id="modal-about" onclick="if(event.target===this) closeModal('modal-about')" class="mozzex-modal fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="mozzex-modal-panel w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0D0D12] border border-white/20 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">About Mozzex Capital</span>
+          <h3 class="text-xl font-sora font-extrabold text-white">Philosophy &amp; Track Record</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-about')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">✕</button>
+      </div>
+      <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
+        <p>
+          Over 95% of retail traders lose money in memecoins due to emotional panic selling, rug pulls, and bad entries. <strong>Mozzex Capital</strong> replaces guesswork with strict on-chain risk rules: a hard <strong>30% stop-loss floor</strong>, live verifiable execution, and a fair <strong>50/50 profit split</strong>.
+        </p>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">Claxy — Macro &amp; High-Cap Desk ($250–$1,000+)</div>
+          <p class="text-gray-400">Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline">Zylgmart.com</a> (operating since 2024 with $10,000+ net sales and 500+ verified Discord vouches). Focuses on macro narratives and disciplined scaling.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">Mozzari — Trench Execution ($10–$100)</div>
+          <p class="text-gray-400">Trench warfare specialist focused on early-stage Solana momentum, forensic contract screening, and rapid small-account growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INBUILT MODAL: TERMS & CONDITIONS -->
+  <div id="modal-terms" onclick="if(event.target===this) closeModal('modal-terms')" class="mozzex-modal fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="mozzex-modal-panel w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0D0D12] border border-white/20 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">Legal Framework &amp; Risk Disclosure</span>
+          <h3 class="text-xl font-sora font-extrabold text-white">Terms of Service</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-terms')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">✕</button>
+      </div>
+      <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">1. Discretionary On-Chain Execution</div>
+          <p class="text-gray-400">By depositing into any package, you authorize Mozzex Capital (Claxy &amp; Mozzari) to execute spot &amp; DEX swaps on Solana (Raydium, Pump.fun, Meteora) on your behalf.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">2. Non-Guarantee of Trading Profits</div>
+          <p class="text-gray-400">Mozzex Capital makes NO guarantee of positive returns. Crypto and memecoin markets are volatile; past performance or simulator numbers do not guarantee future results.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">3. Capital Protection &amp; 30% Stop-Loss Floor</div>
+          <p class="text-gray-400">In adverse market conditions, our desk cuts losses at approximately 30% drawdown to preserve ~70% of your initial principal.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">4. Client Cashout Discretion</div>
+          <p class="text-gray-400">When an allocation is in profit, you choose when to cash out (100% principal + 50% net profit share disbursed to your payout wallet).</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">5. Limitation of Liability &amp; Dispute Resolution</div>
+          <p class="text-gray-400">Maximum liability shall not exceed your deposited principal. Any disputes must first be addressed inside <code class="text-white">#support-desk</code> with founders Claxy &amp; Mozzari.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+          <div class="font-sora font-bold text-white mb-1">6. Anti-Chargeback &amp; Digital Goods Policy</div>
+          <p class="text-gray-400">Blockchain transfers and delivered digital e-books/VIP passes are final and non-refundable. Fraudulent chargebacks result in a permanent ban.</p>
+        </div>
+      </div>
+      <div class="mt-6 text-right">
+        <button type="button" onclick="closeModal('modal-terms')" class="px-6 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 transition">
+          I Understand &amp; Close
+        </button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Footer (Zero Emojis, Pure Platinum Typography) -->
   <footer class="border-t border-white/10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-xs text-gray-500 relative z-10">
@@ -1735,62 +1508,64 @@
 
   <!-- Scripts: Navigation Engine, Mobile Burger, Calculator & Ambient Spotlight -->
   <script>
-    // 1. Tab Switching Engine
-    const validTabs = ['invest', 'packages', 'books', 'vip', 'about', 'terms', 'faq'];
+    // 1. Unified Smooth Scroll Navigation & Live Underglow Scroll-Spy
+    const sectionMap = [
+      { id: 'invest', elId: 'view-invest', btnId: 'tab-btn-invest' },
+      { id: 'why-us', elId: 'why-us', btnId: 'tab-btn-why-us' },
+      { id: 'packages', elId: 'view-packages', btnId: 'tab-btn-packages' },
+      { id: 'books', elId: 'view-books', btnId: 'tab-btn-books' },
+      { id: 'vip', elId: 'view-vip', btnId: 'tab-btn-vip' },
+      { id: 'about', elId: 'view-about', btnId: 'tab-btn-about' },
+      { id: 'terms', elId: 'view-terms', btnId: 'tab-btn-terms' },
+      { id: 'faq', elId: 'view-faq', btnId: 'tab-btn-faq' }
+    ];
 
-    function switchTab(tabId) {
-      if (!validTabs.includes(tabId)) tabId = 'invest';
+    let isProgrammaticScroll = false;
+    let scrollReleaseTimer = null;
 
-      // Hide all tab views
-      validTabs.forEach(id => {
-        const view = document.getElementById('view-' + id);
-        if (view) view.classList.add('hidden');
-      });
-
-      // Show active tab view
-      const activeView = document.getElementById('view-' + tabId);
-      if (activeView) {
-        activeView.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      // Update Desktop Nav Buttons
-      validTabs.forEach(id => {
-        const btn = document.getElementById('tab-btn-' + id);
+    function setActiveNavButton(btnId) {
+      sectionMap.forEach(item => {
+        const btn = document.getElementById(item.btnId);
         if (btn) btn.classList.remove('active');
       });
-      const whyUsBtn = document.getElementById('tab-btn-why-us');
-      if (whyUsBtn) whyUsBtn.classList.remove('active');
-
-      const activeBtn = document.getElementById('tab-btn-' + tabId);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      // Update URL hash
-      if (history.pushState) {
-        history.pushState(null, null, '#' + tabId);
-      } else {
-        location.hash = '#' + tabId;
-      }
+      const targetBtn = document.getElementById(btnId);
+      if (targetBtn) targetBtn.classList.add('active');
     }
 
-    // Scroll to "Why Us" widget smoothly
-    function scrollToWhyUs() {
-      const investView = document.getElementById('view-invest');
-      if (investView && investView.classList.contains('hidden')) {
-        switchTab('invest');
-      }
-      
-      validTabs.forEach(id => {
-        const btn = document.getElementById('tab-btn-' + id);
-        if (btn) btn.classList.remove('active');
-      });
-      const whyUsBtn = document.getElementById('tab-btn-why-us');
-      if (whyUsBtn) whyUsBtn.classList.add('active');
+    function scrollToSection(sectionId, opts = {}) {
+      const target = sectionMap.find(s => s.id === sectionId) || sectionMap[0];
+      setActiveNavButton(target.btnId);
 
-      setTimeout(() => {
-        const el = document.getElementById('why-us');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
+      if (!opts.skipHistory && history.pushState) {
+        history.pushState(null, null, '#' + target.id);
+      }
+
+      isProgrammaticScroll = true;
+      if (scrollReleaseTimer) clearTimeout(scrollReleaseTimer);
+
+      if (target.id === 'invest') {
+        window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+      } else {
+        const el = document.getElementById(target.elId);
+        if (el) {
+          const headerOffset = 82;
+          const topPos = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: opts.instant ? 'auto' : 'smooth' });
+        }
+      }
+
+      scrollReleaseTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+        checkScrollReveals();
+      }, opts.instant ? 50 : 750);
+    }
+
+    function switchTab(tabId, opts = {}) {
+      scrollToSection(tabId, opts);
+    }
+
+    function scrollToWhyUs() {
+      scrollToSection('why-us');
     }
 
     // Mobile Hamburger Menu Toggle
@@ -1814,50 +1589,101 @@
 
     function mobileNav(tabId) {
       toggleMobileMenu();
-      if (tabId === 'why-us') {
-        scrollToWhyUs();
-      } else {
-        switchTab(tabId);
-      }
+      scrollToSection(tabId);
     }
 
-    // Initialize navigation immediately and on events
-    function initNav() {
-      const hash = (location.hash || '').replace('#', '');
-      if (hash === 'why-us') {
-        switchTab('invest');
-        scrollToWhyUs();
-      } else {
-        switchTab(hash || 'invest');
-      }
+    // Setup scroll-reveal animations across all sections
+    function initScrollReveals() {
+      document.querySelectorAll('.tab-view section, .tab-view .luxury-card').forEach((el, idx) => {
+        el.classList.add('reveal-on-scroll');
+        el.style.transitionDelay = Math.min((idx % 4) * 45, 135) + 'ms';
+      });
+      checkScrollReveals();
     }
-    initNav();
-    window.addEventListener('DOMContentLoaded', initNav);
-    window.addEventListener('hashchange', initNav);
 
-    // Intersection Observer to smoothly highlight Why Us vs Invest
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const investView = document.getElementById('view-invest');
-          if (!investView || investView.classList.contains('hidden')) return;
-          const whyBtn = document.getElementById('tab-btn-why-us');
-          const investBtn = document.getElementById('tab-btn-invest');
-          if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
-            if (whyBtn) whyBtn.classList.add('active');
-            if (investBtn) investBtn.classList.remove('active');
-          } else if (window.scrollY < 300) {
-            if (investBtn) investBtn.classList.add('active');
-            if (whyBtn) whyBtn.classList.remove('active');
-          }
-        });
-      }, { threshold: [0.35, 0.6] });
-
-      window.addEventListener('DOMContentLoaded', () => {
-        const whyUsEl = document.getElementById('why-us');
-        if (whyUsEl) observer.observe(whyUsEl);
+    function checkScrollReveals() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
+          el.classList.add('is-visible');
+        }
       });
     }
+
+    function updateScrollState() {
+      // 1. Scroll progress bar
+      const scrollProgress = document.getElementById('scroll-progress');
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgress && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        scrollProgress.style.width = pct + '%';
+      }
+
+      // 2. Header elevation on scroll
+      const header = document.getElementById('main-header');
+      if (header) {
+        if (window.scrollY > 20) {
+          header.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.65)]', 'border-white/[0.14]');
+        } else {
+          header.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.65)]', 'border-white/[0.14]');
+        }
+      }
+
+      // 3. Reveal cards/sections on scroll
+      checkScrollReveals();
+
+      // 4. Deterministic Live Underglow Scroll-Spy across all 8 sections
+      if (isProgrammaticScroll) return;
+
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+      if (atBottom) {
+        setActiveNavButton('tab-btn-faq');
+        return;
+      }
+
+      const scrollAnchor = window.scrollY + 180;
+      let activeItem = sectionMap[0];
+
+      for (let i = 0; i < sectionMap.length; i++) {
+        const el = document.getElementById(sectionMap[i].elId);
+        if (!el) continue;
+        const elTop = el.getBoundingClientRect().top + window.scrollY;
+        if (elTop <= scrollAnchor) {
+          activeItem = sectionMap[i];
+        }
+      }
+
+      setActiveNavButton(activeItem.btnId);
+    }
+
+    function initNav(isInitial = false) {
+      const hash = (location.hash || '').replace('#', '');
+      if (hash && hash !== 'invest') {
+        scrollToSection(hash, { skipHistory: true, instant: isInitial });
+      } else {
+        setActiveNavButton('tab-btn-invest');
+        if (!isInitial) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    initScrollReveals();
+    initNav(true);
+    window.addEventListener('hashchange', () => initNav(false));
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updateScrollState();
+          scrollTicking = false;
+        });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollState, { passive: true });
 
     // 2. Interactive Variable Profit Calculator
     const slider = document.getElementById('depositSlider');
@@ -1968,6 +1794,35 @@
       }
       renderSpotlight();
     }
+  
+    // 3. FAQ Accordion & Inbuilt Modals
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.mozzex-modal.open').forEach(m => closeModal(m.id));
+      }
+    });
   </script>
 </body>
 </html>
