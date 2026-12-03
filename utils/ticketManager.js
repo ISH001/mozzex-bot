@@ -129,7 +129,7 @@ async function handleTicketCreate(interaction, type = 'general') {
         `*Founders Claxy & Mozzari will send your payment invoice and deliver your instant high-res PDF and Notion library links right here!*`;
     } else if (type === 'investment') {
       instructions += `**Please provide your investment details below:**\n` +
-        `• **Chosen Package:** ($10 / $30 / $50 / $100 / $250 / $500+)\n` +
+        `• **Chosen Package:** (€35 / €50 / €100 / €150 / €200 / Custom €200+)\n` +
         `• **Duration Term:** (24-48 Hours / 3-5 Days / 7 Days)\n` +
         `• **Deposit Method:** (SOL / LTC / USDT / BTC)\n` +
         `• **Your Payout Wallet:** (Address where principal + 50% profit returns)\n\n` +

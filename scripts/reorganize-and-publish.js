@@ -191,30 +191,30 @@ client.once('ready', async () => {
       )
       .addFields(
         {
-          name: '🥉 STARTER  •  $10 – $25',
-          value: '**Term:** `24 – 48 Hours`\n**Split:** `50% You / 50% Desk`\n**Tracking:** Live On-Chain Link',
+          name: '🥉 STARTER  •  €35  /  €50',
+          value: '**Term:** `24h – 5 Days`\n**Split:** `50% You / 50% Desk`\n**Lead:** Mozzari (Trenches)',
           inline: true
         },
         {
-          name: '🥈 GROWTH  •  $30 – $75',
-          value: '**Term:** `3 – 5 Days`\n**Split:** `50% You / 50% Desk`\n**Tracking:** Live On-Chain Link',
+          name: '🥈 STANDARD  •  €100',
+          value: '**Term:** `3 – 5 Days`\n**Split:** `50% You / 50% Desk`\n**Lead:** Mozzari (Trenches)',
           inline: true
         },
         { name: '\u200B', value: '\u200B', inline: false },
         {
-          name: '🥇 PRO  •  $100 – $250',
-          value: '**Term:** `5 – 7 Days`\n**Split:** `50% You / 50% Desk`\n**Tracking:** Live On-Chain Link',
+          name: '🥇 PRO / EXEC  •  €150  /  €200',
+          value: '**Term:** `5 – 7 Days`\n**Split:** `50% You / 50% Desk`\n**Lead:** Claxy (Narratives)',
           inline: true
         },
         {
-          name: '💎 ELITE WHALE  •  $500 – $1,000+',
-          value: '**Term:** `7 – 14 Days`\n**Split:** `50% You / 50% Desk`\n**Tracking:** Live Link + 1-on-1 Desk',
+          name: '💎 CUSTOM  •  €200+',
+          value: '**Term:** `7 – 14 Days / Custom`\n**Split:** `50% You / 50% Desk`\n**Lead:** Claxy (Direct Line)',
           inline: true
         },
         { name: '\u200B', value: '\u200B', inline: false },
         {
           name: '📊 50/50 Profit Split Example',
-          value: 'Deposit **$100** → Desk makes **+$50 Profit** → You receive **$125 Total Payout** *($100 Principal + $25 Profit)*.',
+          value: 'Deposit **€100** → Desk makes **+€50 Profit** → You receive **€125 Total Payout** *(€100 Principal + €25 Profit)*.',
           inline: false
         },
         {
@@ -342,8 +342,8 @@ client.once('ready', async () => {
       )
       .addFields(
         {
-          name: '🚀 Managed Investment ($10 – $1,000+)',
-          value: '50/50 profit split • 100% principal returned • Live on-chain tracking link.',
+          name: '🚀 Managed Investment (€35 – Custom)',
+          value: '€35 / €50 / €100 / €150 / €200 / Custom • 50/50 split • 100% principal back.',
           inline: true
         },
         {
