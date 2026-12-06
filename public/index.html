@@ -496,6 +496,58 @@
     .mobile-drawer.open .mobile-nav-item:nth-child(6) { transition-delay: 0.19s; }
     .mobile-drawer.open .mobile-nav-item:nth-child(7) { transition-delay: 0.22s; }
     .mobile-drawer.open .mobile-nav-item:nth-child(8) { transition-delay: 0.25s; }
+
+    /* Smooth Gliding Nav Underglow Indicator */
+    .desktop-nav-bar {
+      position: relative;
+    }
+    .nav-glider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0.25) 100%);
+      border-radius: 2px 2px 0 0;
+      box-shadow: 0 -1px 10px rgba(255, 255, 255, 0.85), 0 0 18px rgba(192, 192, 192, 0.55);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), width 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .tab-button.active::after, .tab-button.tab-active::after {
+      opacity: 0 !important;
+    }
+
+    /* Hero Staggered Entrance */
+    @keyframes heroRise {
+      0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero-stagger-1 { animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+    .hero-stagger-2 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+    .hero-stagger-3 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+    .hero-stagger-4 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+
+    /* Luxury Card Tactile Hover Lift */
+    .luxury-card {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Back-to-Top Floating Pill */
+    .back-to-top-btn {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+    .back-to-top-btn.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="bg-grid-subtle relative text-gray-200">
@@ -519,6 +571,7 @@
 
       <!-- Desktop Tab Bar (Integrated directly into header with single razor active indicator) -->
       <nav class="desktop-nav-bar font-sora">
+        <div id="nav-glider" class="nav-glider"></div>
         <button onclick="switchTab('invest')" id="tab-btn-invest" class="tab-button active">
           Invest
         </button>
@@ -606,22 +659,22 @@
       
       <!-- Hero Section -->
       <section class="relative pt-8 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center z-10">
-        <div class="inline-flex items-center space-x-2 px-3.5 sm:px-4 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-8 max-w-full">
+        <div class="hero-stagger-1 inline-flex items-center space-x-2 px-3.5 sm:px-4 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-8 max-w-full">
           <span class="w-2 h-2 flex-shrink-0 rounded-full bg-white shadow-[0_0_8px_#ffffff] animate-pulse"></span>
           <span class="text-gray-200 sm:hidden">HANDS-FREE CAPITAL • CLAXY &amp; MOZZARI</span>
           <span class="text-gray-200 hidden sm:inline">HANDS-FREE CAPITAL • FOUNDED BY CLAXY (CEO OF ZYLGMART.COM) &amp; MOZZARI</span>
         </div>
 
-        <h1 class="text-[31px] sm:text-6xl lg:text-7xl font-sora font-extrabold tracking-tight chrome-gradient leading-[1.14] mb-5 sm:mb-6">
+        <h1 class="hero-stagger-2 text-[31px] sm:text-6xl lg:text-7xl font-sora font-extrabold tracking-tight chrome-gradient leading-[1.14] mb-5 sm:mb-6">
           Institutional On-Chain Wealth, <br class="hidden sm:inline">
           <span class="text-white">Completely Hands-Free.</span>
         </h1>
 
-        <p class="text-gray-300 text-[13px] sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed mb-7 sm:mb-8">
+        <p class="hero-stagger-3 text-gray-300 text-[13px] sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed mb-7 sm:mb-8">
           You choose your allocation tier. We trade on your behalf using strict risk rules, years of market experience, and 100% on-chain blockchain proof. Co-founded by <strong>Claxy</strong> (Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, 500+ verified vouches) and <strong>Mozzari</strong> (trench warfare specialist). We split net profits 50/50 with a strict 30% stop-loss floor to preserve capital.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <div class="hero-stagger-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <button onclick="switchTab('packages')" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-sora font-bold text-sm bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 shadow-xl shadow-white/10 transition">
             View Managed Packages (€35 - Custom)
           </button>
@@ -1238,7 +1291,7 @@
             </div>
             <h3 class="text-xl font-sora font-extrabold text-white">Claxy</h3>
             <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-              Founder &amp; CEO of <strong>Zylgmart.com</strong> (operating since 2024 with <strong>$10,000+ net sales</strong> &amp; <strong>500+ verified vouches</strong>). Leads macro narrative scouting and large capital allocations ($250–$1,000+).
+              Founder &amp; CEO of <strong>Zylgmart.com</strong> — backed by a <strong>1,500+ member Discord community</strong>, <strong>hundreds of satisfied customers</strong> &amp; an <strong>Excellent Trustpilot-verified rating</strong>. Leads macro narrative scouting and larger allocations (€150+).
             </p>
           </div>
 
@@ -1249,7 +1302,7 @@
             </div>
             <h3 class="text-xl font-sora font-extrabold text-white">Mozzari</h3>
             <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-              Trench warfare &amp; small-account specialist. Leads high-speed early-stage memecoin entries, anti-rug contract auditing, and scaling starter/growth pools ($10–$100).
+              Trench warfare &amp; small-account specialist. Leads high-speed early-stage memecoin entries, anti-rug contract auditing, and scaling starter/growth pools (€35–€100).
             </p>
           </div>
         </div>
@@ -1415,7 +1468,7 @@
             <div class="faq-answer-wrap">
               <div class="faq-answer-inner">
                 <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  Mozzex Capital was co-founded by <strong>Claxy</strong> and <strong>Mozzari</strong>. Claxy is the Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, operating since 2024 with over <strong>$10,000+ USD in net sales</strong> and <strong>500+ verified customer vouches</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>). Claxy manages macro allocations ($250–$1K+), while Mozzari leads trench execution ($10–$100).
+                  Mozzex Capital was co-founded by <strong>Claxy</strong> and <strong>Mozzari</strong>. Claxy is the Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, backed by a <strong>1,500+ member Discord community</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>), <strong>hundreds of satisfied customers</strong>, and an <strong>Excellent Trustpilot-verified rating</strong>. Claxy manages macro allocations (€150+), while Mozzari leads trench execution (€35–€100).
                 </p>
               </div>
             </div>
@@ -1470,11 +1523,11 @@
           Over 95% of retail traders lose money in memecoins due to emotional panic selling, rug pulls, and bad entries. <strong>Mozzex Capital</strong> replaces guesswork with strict on-chain risk rules: a hard <strong>30% stop-loss floor</strong>, live verifiable execution, and a fair <strong>50/50 profit split</strong>.
         </p>
         <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">Claxy — Macro &amp; High-Cap Desk ($250–$1,000+)</div>
-          <p class="text-gray-400">Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline">Zylgmart.com</a> (operating since 2024 with $10,000+ net sales and 500+ verified Discord vouches). Focuses on macro narratives and disciplined scaling.</p>
+          <div class="font-sora font-bold text-white mb-1">Claxy — Macro &amp; High-Cap Desk (€150+)</div>
+          <p class="text-gray-400">Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline">Zylgmart.com</a> — backed by a 1,500+ member Discord community, hundreds of satisfied customers, and an Excellent Trustpilot-verified rating. Focuses on macro narratives and disciplined scaling.</p>
         </div>
         <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">Mozzari — Trench Execution ($10–$100)</div>
+          <div class="font-sora font-bold text-white mb-1">Mozzari — Trench Execution (€35–€100)</div>
           <p class="text-gray-400">Trench warfare specialist focused on early-stage Solana momentum, forensic contract screening, and rapid small-account growth.</p>
         </div>
       </div>
@@ -1580,7 +1633,15 @@
         if (btn) btn.classList.remove('active');
       });
       const targetBtn = document.getElementById(btnId);
-      if (targetBtn) targetBtn.classList.add('active');
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        const glider = document.getElementById('nav-glider');
+        if (glider && targetBtn.offsetWidth > 0) {
+          glider.style.width = Math.max(20, targetBtn.offsetWidth - 20) + 'px';
+          glider.style.transform = 'translateX(' + (targetBtn.offsetLeft + 10) + 'px)';
+          glider.style.opacity = '1';
+        }
+      }
     }
 
     function scrollToSection(sectionId, opts = {}) {
@@ -1684,6 +1745,13 @@
         } else {
           header.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.65)]', 'border-white/[0.14]');
         }
+      }
+
+      // 2b. Floating Back-to-Top Pill visibility
+      const btt = document.getElementById('back-to-top');
+      if (btt) {
+        if (window.scrollY > 520) btt.classList.add('visible');
+        else btt.classList.remove('visible');
       }
 
       // 3. Reveal cards/sections on scroll
@@ -1880,5 +1948,10 @@
       }
     });
   </script>
+
+  <!-- Floating Back-to-Top Pill -->
+  <button id="back-to-top" type="button" onclick="scrollToSection('invest')" aria-label="Back to top" class="back-to-top-btn fixed bottom-5 right-5 z-[75] w-11 h-11 rounded-full bg-[#111116]/90 backdrop-blur-xl border border-white/20 text-white hover:bg-white hover:text-black shadow-[0_8px_28px_rgba(0,0,0,0.6)] flex items-center justify-center">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7"></path></svg>
+  </button>
 </body>
 </html>
