@@ -470,7 +470,7 @@
   <!-- Sticky Navbar (Clean, Zero Emojis, Pure Luxury Typography) -->
   <header id="main-header" class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08] transition-all duration-300">
     <div id="scroll-progress" class="scroll-progress-bar"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       
       <!-- Top Left: ONLY Logo and MOZZEX CAPITAL -->
       <a href="#invest" onclick="event.preventDefault(); switchTab('invest')" class="flex items-center space-x-3.5 group cursor-pointer">
@@ -575,32 +575,33 @@
     <div id="view-invest" class="tab-view">
       
       <!-- Hero Section -->
-      <section class="relative pt-20 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center z-10">
-        <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full silver-badge text-xs font-semibold tracking-wider uppercase mb-8">
-          <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#ffffff] animate-pulse"></span>
-          <span class="text-gray-200">HANDS-FREE CAPITAL • FOUNDED BY CLAXY (CEO OF ZYLGMART.COM) & MOZZARI</span>
+      <section class="relative pt-8 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center z-10">
+        <div class="inline-flex items-center space-x-2 px-3.5 sm:px-4 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-8 max-w-full">
+          <span class="w-2 h-2 flex-shrink-0 rounded-full bg-white shadow-[0_0_8px_#ffffff] animate-pulse"></span>
+          <span class="text-gray-200 sm:hidden">HANDS-FREE CAPITAL • CLAXY &amp; MOZZARI</span>
+          <span class="text-gray-200 hidden sm:inline">HANDS-FREE CAPITAL • FOUNDED BY CLAXY (CEO OF ZYLGMART.COM) &amp; MOZZARI</span>
         </div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sora font-extrabold tracking-tight chrome-gradient leading-[1.12] mb-6">
-          Institutional On-Chain Wealth, <br>
+        <h1 class="text-[31px] sm:text-6xl lg:text-7xl font-sora font-extrabold tracking-tight chrome-gradient leading-[1.14] mb-5 sm:mb-6">
+          Institutional On-Chain Wealth, <br class="hidden sm:inline">
           <span class="text-white">Completely Hands-Free.</span>
         </h1>
 
-        <p class="text-gray-300 text-sm sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed mb-8">
+        <p class="text-gray-300 text-[13px] sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed mb-7 sm:mb-8">
           You choose your allocation tier. We trade on your behalf using strict risk rules, years of market experience, and 100% on-chain blockchain proof. Co-founded by <strong>Claxy</strong> (Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, 500+ verified vouches) and <strong>Mozzari</strong> (trench warfare specialist). We split net profits 50/50 with a strict 30% stop-loss floor to preserve capital.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button onclick="switchTab('packages')" class="w-full sm:w-auto px-8 py-4 rounded-xl font-sora font-bold text-sm bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 shadow-xl shadow-white/10 transition">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button onclick="switchTab('packages')" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-sora font-bold text-sm bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 shadow-xl shadow-white/10 transition">
             View Managed Packages (€35 - Custom)
           </button>
-          <button onclick="scrollToWhyUs()" class="w-full sm:w-auto px-8 py-4 rounded-xl font-sora font-semibold text-sm border border-white/20 hover:border-white/50 text-white bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md hover:-translate-y-0.5 active:translate-y-0 transition">
+          <button onclick="scrollToWhyUs()" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-sora font-semibold text-sm border border-white/20 hover:border-white/50 text-white bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md hover:-translate-y-0.5 active:translate-y-0 transition">
             Why Mozzex Capital?
           </button>
         </div>
 
         <!-- Metric Badges -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto mt-10 sm:mt-16">
           <div class="luxury-card p-5 sm:p-6 rounded-2xl text-center relative overflow-hidden group">
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-white/40 transition"></div>
             <div class="text-2xl sm:text-3xl font-sora font-extrabold text-white tracking-tight">50 / 50</div>
