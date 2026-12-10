@@ -19,7 +19,7 @@ module.exports = {
     // Auto-role assignment
     try {
       const defaultRole = guild.roles.cache.find(
-        r => r.name.toLowerCase() === config.roles.member.toLowerCase() || r.name.toLowerCase() === 'trader'
+        r => r.name.toLowerCase().includes(config.roles.member.toLowerCase()) || r.name.toLowerCase() === 'trader'
       );
       if (defaultRole) {
         await member.roles.add(defaultRole);
@@ -47,24 +47,43 @@ module.exports = {
       }
     }
 
-    const embed = new EmbedBuilder()
-      .setColor(0xD4AF37) // Metallic Gold
-      .setTitle(`⚡ WELCOME TO MOZZEX CAPITAL, ${member.user.username.toUpperCase()}!`)
-      .setDescription(
-        `> **Welcome to Mozzex Capital** — your gateway to managed on-chain wealth and high-conviction memecoin trading.\n` +
-        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
-        `• **Member:** <@${member.id}>\n` +
-        `• **Source:** ${inviterText}\n` +
-        `• **Member Count:** **#${guild.memberCount}**\n\n` +
-        `💎 **How To Get Started:**\n` +
-        `1. Read our rules in <#${guild.channels.cache.find(c => c.name.includes('rules'))?.id || 'rules'}>\n` +
-        `2. Check our 50/50 profit packages ($10, $30, $50, $100+) in <#${guild.channels.cache.find(c => c.name.includes('investment-packages'))?.id || 'packages'}>\n` +
-        `3. Say hello to fellow traders in <#${guild.channels.cache.find(c => c.name.includes('general'))?.id || 'general'}>!`
-      )
-      .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
-      .setImage('https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=80')
-      .setFooter({ text: 'Mozzex Network • Trade with discipline', iconURL: guild.iconURL() || member.user.displayAvatarURL() })
-      .setTimestamp();
+    const isServices = guild.id === '1580523400374255616' || guild.name.toLowerCase().includes('services');
+
+    const embed = isServices
+      ? new EmbedBuilder()
+          .setColor(0xE4E4E7)
+          .setTitle(`⚡ WELCOME TO MOZZEX SERVICES, ${member.user.username.toUpperCase()}!`)
+          .setDescription(
+            `> **Welcome to Mozzex Services** — fast, high-retention social growth for **TikTok, Instagram & Twitter (X)**.\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+            `• **Member:** <@${member.id}>\n` +
+            `• **Source:** ${inviterText}\n` +
+            `• **Member Count:** **#${guild.memberCount}**\n\n` +
+            `🛒 **How To Order:**\n` +
+            `1. Read our terms in <#${guild.channels.cache.find(c => c.name.includes('rules'))?.id || 'rules'}>\n` +
+            `2. Browse boosts in <#${guild.channels.cache.find(c => c.name.includes('tiktok'))?.id || 'store'}>, <#${guild.channels.cache.find(c => c.name.includes('instagram'))?.id || 'store'}> & <#${guild.channels.cache.find(c => c.name.includes('twitter'))?.id || 'store'}>\n` +
+            `3. Open an instant order ticket in <#${guild.channels.cache.find(c => c.name.includes('order-ticket'))?.id || 'tickets'}>!`
+          )
+          .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
+          .setFooter({ text: 'Mozzex Services • TikTok • Instagram • Twitter (X)', iconURL: guild.iconURL() || member.user.displayAvatarURL() })
+          .setTimestamp()
+      : new EmbedBuilder()
+          .setColor(0xE4E4E7)
+          .setTitle(`⚡ WELCOME TO MOZZEX CAPITAL, ${member.user.username.toUpperCase()}!`)
+          .setDescription(
+            `> **Welcome to Mozzex Capital** — your gateway to managed on-chain wealth and high-conviction memecoin trading.\n` +
+            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+            `• **Member:** <@${member.id}>\n` +
+            `• **Source:** ${inviterText}\n` +
+            `• **Member Count:** **#${guild.memberCount}**\n\n` +
+            `💎 **How To Get Started:**\n` +
+            `1. Read our rules in <#${guild.channels.cache.find(c => c.name.includes('rules'))?.id || 'rules'}>\n` +
+            `2. Check our managed packages in <#${guild.channels.cache.find(c => c.name.includes('investment-packages'))?.id || 'packages'}>\n` +
+            `3. Say hello to fellow traders in <#${guild.channels.cache.find(c => c.name.includes('general'))?.id || 'general'}>!`
+          )
+          .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
+          .setFooter({ text: 'Mozzex Network • Trade with discipline', iconURL: guild.iconURL() || member.user.displayAvatarURL() })
+          .setTimestamp();
 
     try {
       await welcomeChannel.send({

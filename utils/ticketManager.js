@@ -105,12 +105,24 @@ async function handleTicketCreate(interaction, type = 'general') {
     const typeTitle = type === 'vip' ? '👑 Mozzex Lifetime VIP Onboarding ($50 USD)'
       : type === 'books' ? '📚 Mozzex E-Books & Knowledge Vault Order'
       : type === 'investment' ? '💰 Mozzex Capital Investment Ticket'
+      : type === 'tiktok' ? '📱 Mozzex Services — TikTok Boost Order'
+      : type === 'instagram' ? '📸 Mozzex Services — Instagram Boost Order'
+      : type === 'twitter' ? '𝕏 Mozzex Services — Twitter (X) Boost Order'
+      : type === 'bundle' ? '📦 Mozzex Services — Creator Bundle / Custom Order'
       : type === 'mentorship' ? '💎 Mentorship & Capital Application'
       : type === 'client' ? '💼 Client Capital Priority Ticket'
       : '🎫 Support Ticket';
 
     let instructions = `Welcome <@${user.id}>! A member of the **Mozzex Team** will be with you shortly.\n\n`;
-    if (type === 'vip') {
+    if (type === 'tiktok' || type === 'instagram' || type === 'twitter' || type === 'bundle') {
+      const platformLabel = type === 'tiktok' ? 'TikTok' : type === 'instagram' ? 'Instagram' : type === 'twitter' ? 'Twitter (X)' : 'Creator Bundle / Custom';
+      instructions += `**🛒 ${platformLabel} Growth Order:**\n\n` +
+        `• **Service Needed:** (Followers / Likes / Views / Bundle)\n` +
+        `• **Quantity / Package:** (e.g. 1,000 Followers, 5,000 Likes, 10,000 Views)\n` +
+        `• **Target Link / @Username:** *(Make sure your account/post is Public — **we NEVER ask for your password**)*\n` +
+        `• **Payment Method:** **Crypto (SOL, LTC, USDT, BTC - 0% Fee)** or **PayPal / Card (+10% Fee)**\n\n` +
+        `*Staff will verify your link, send your payment details, and launch delivery immediately.*`;
+    } else if (type === 'vip') {
       instructions += `**👑 You have requested the Lifetime VIP Membership ($50 USD):**\n\n` +
         `• **What You Get:** Lifetime VIP Role, all 3 Mozzex Knowledge Books, curated trading tools configuration, step-by-step 1-on-1 tool setup, and VIP alpha calls.\n` +
         `• **Price:** **$50 USD** (One-time, no subscriptions)\n` +
