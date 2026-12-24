@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Mozzex Services</title>
+  <link rel="icon" type="image/png" href="/assets/server-logo.png?v=2">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@300;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #07070A; color: #E5E7EB; overflow-x: hidden; }
+    .font-sora { font-family: 'Sora', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .bg-grid-subtle {
+      background-color: #07070A;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(20, 20, 26, 0.88) 0%, rgba(12, 12, 16, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .silver-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E4E4E7;
+    }
+    .shop-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .shop-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .shop-modal-panel {
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .shop-modal.open .shop-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    select.mz-select {
+      background-color: #111116;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    select.mz-select:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    .mobile-drawer {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .mobile-backdrop.open { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body class="bg-grid-subtle min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center space-x-3 group">
+        <img src="/assets/server-logo.png?v=2" alt="Mozzex Services Logo" class="w-10 h-10 rounded-full border border-white/25 object-cover">
+        <span class="font-sora font-extrabold text-base sm:text-xl tracking-wider text-white">MOZZEX <span class="text-gray-400 font-light">SERVICES</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-7 text-xs font-sora font-semibold text-gray-300">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/#why-us" class="hover:text-white transition">Why Us?</a>
+        <a href="/shop/" class="text-white transition">Shop</a>
+        <a href="/terms/" class="hover:text-white transition">Terms</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://discord.com/channels/1580523400374255616/1580574682044960879" target="_blank" class="px-4 sm:px-5 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition">
+          Ticket Desk ↗
+        </a>
+        <button type="button" onclick="toggleMobileMenu(true)" aria-label="Open menu" class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Menu -->
+  <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="mobile-backdrop fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm md:hidden"></div>
+  <aside id="mobile-drawer" class="mobile-drawer fixed top-0 right-0 bottom-0 z-[100] w-72 bg-[#0B0B10] border-l border-white/15 p-6 flex flex-col justify-between md:hidden">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+        <span class="font-sora font-extrabold text-sm tracking-wider text-white">MOZZEX SERVICES</span>
+        <button type="button" onclick="toggleMobileMenu(false)" aria-label="Close menu" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white">✕</button>
+      </div>
+      <nav class="flex flex-col space-y-2 font-sora text-sm font-semibold">
+        <a href="/" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Home</a>
+        <a href="/#why-us" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Why Us?</a>
+        <a href="/shop/" class="px-4 py-3 rounded-xl bg-white/10 text-white">Shop All Services</a>
+        <a href="/terms/" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+    <a href="https://discord.com/channels/1580523400374255616/1580574682044960879" target="_blank" class="w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black text-center hover:bg-gray-200 transition">
+      Open Ticket Desk ↗
+    </a>
+  </aside>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- Shop Header -->
+    <section class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-mono uppercase tracking-wider mb-4">
+        <span class="w-2 h-2 flex-shrink-0 rounded-full bg-white animate-pulse"></span>
+        <span>ALL 15 PLATFORMS • INSTANT CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-sora font-extrabold text-white tracking-tight mb-3">
+        Mozzex Digital Shop
+      </h1>
+      <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto">
+        Search or filter by category, then click any service card to select your option, quantity, and payment method.
+      </p>
+    </section>
+
+    <!-- Search Bar & Category Filters -->
+    <section class="mb-8 space-y-4">
+      <div class="max-w-2xl mx-auto relative">
+        <svg class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+        </svg>
+        <input
+          id="shop-search"
+          type="text"
+          oninput="applyFilters()"
+          placeholder="Search services (e.g. TikTok, Followers, Views, Spotify, Discord)..."
+          class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-[#101016] border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-white/45 transition"
+        >
+        <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 text-gray-300 hover:text-white text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="setCategory('all', this)" class="cat-btn px-4 py-2 rounded-xl font-sora font-bold text-xs bg-white text-black transition">All (15)</button>
+        <button onclick="setCategory('social', this)" class="cat-btn px-4 py-2 rounded-xl font-sora font-semibold text-xs bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Social Boosts</button>
+        <button onclick="setCategory('media', this)" class="cat-btn px-4 py-2 rounded-xl font-sora font-semibold text-xs bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Music &amp; Web</button>
+        <button onclick="setCategory('accounts', this)" class="cat-btn px-4 py-2 rounded-xl font-sora font-semibold text-xs bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Accounts &amp; Bundles</button>
+      </div>
+
+      <div class="text-center text-xs font-mono text-gray-500" id="results-count">Showing 15 of 15 services</div>
+    </section>
+
+    <!-- All Products Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden luxury-card rounded-3xl p-10 text-center max-w-lg mx-auto mb-12">
+      <p class="font-sora font-bold text-lg text-white mb-2">No matching services found</p>
+      <p class="text-xs text-gray-400 mb-5">Try another keyword or reset your filters to view all 15 platforms.</p>
+      <button type="button" onclick="resetAllFilters()" class="px-6 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition">
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Product Dropdown Selector Modal -->
+  <div id="shop-modal" onclick="if(event.target===this) closeShopModal()" class="shop-modal fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="shop-modal-panel w-full max-w-lg rounded-3xl bg-[#0D0D12] border border-white/20 p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+        <div class="flex items-center space-x-3.5">
+          <img id="modal-logo" src="" alt="" class="w-11 h-11 rounded-xl object-contain">
+          <div>
+            <div id="modal-badge" class="text-[10px] font-mono uppercase tracking-widest text-gray-400"></div>
+            <h3 id="modal-title" class="text-lg font-sora font-extrabold text-white"></h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeShopModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-gray-400 mb-1.5">1. Select Service Option</label>
+          <select id="select-variant" onchange="recalcOrder()" class="mz-select w-full px-4 py-3 rounded-xl text-sm font-medium"></select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-gray-400 mb-1.5">2. Select Quantity</label>
+          <select id="select-qty" onchange="recalcOrder()" class="mz-select w-full px-4 py-3 rounded-xl text-sm font-medium"></select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-gray-400 mb-1.5">3. Payment Method</label>
+          <select id="select-payment" onchange="recalcOrder()" class="mz-select w-full px-4 py-3 rounded-xl text-sm font-medium">
+            <option value="crypto">Crypto — SOL / LTC / USDT / BTC (0% Fee)</option>
+            <option value="fiat">PayPal / Debit &amp; Credit Card (+10% Fee)</option>
+          </select>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/15 flex items-center justify-between">
+          <span class="text-xs font-mono uppercase text-gray-400">Estimated Total</span>
+          <span id="modal-total" class="text-2xl font-sora font-extrabold text-white">€0.00</span>
+        </div>
+
+        <button id="copy-order-btn" type="button" onclick="copyAndOpenTicket()" class="w-full py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition shadow-lg">
+          Copy Order &amp; Open Discord Ticket →
+        </button>
+        <p id="copy-status" class="text-center text-[11px] font-mono text-gray-400 hidden">Copied order details to clipboard! Opening ticket desk...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-500 font-mono">
+    ©MOZZEX SERVICES • <a href="/" class="text-gray-300 hover:text-white underline">HOME</a> • <a href="/terms/" class="text-gray-300 hover:text-white underline">TERMS &amp; CONDITIONS</a>
+  </footer>
+
+  <script>
+    const TICKET_URL = 'https://discord.com/channels/1580523400374255616/1580574682044960879';
+
+    const products = [
+      {
+        id: 'tiktok', category: 'social', name: 'TikTok Growth Boosts', logo: '/assets/brand-icons/TikTok.png',
+        desc: 'Instant TikTok followers, likes & FYP views.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'TikTok Followers', price: 2.99, unit: '1,000' },
+          { label: 'TikTok Likes', price: 2.99, unit: '1,000' },
+          { label: 'TikTok Views', price: 2.49, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'instagram', category: 'social', name: 'Instagram Growth Boosts', logo: '/assets/brand-icons/Instagram.png',
+        desc: 'Real-looking IG followers, likes & Reels views.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Instagram Followers', price: 3.99, unit: '1,000' },
+          { label: 'Instagram Likes', price: 2.99, unit: '1,000' },
+          { label: 'Instagram Views', price: 2.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'twitter', category: 'social', name: 'Twitter (X) Growth Boosts', logo: '/assets/brand-icons/TwitterX.png',
+        desc: 'Clean X profile followers, post likes & views.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'X Followers', price: 4.99, unit: '1,000' },
+          { label: 'X Post Likes', price: 3.99, unit: '1,000' },
+          { label: 'X Views', price: 2.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'youtube', category: 'social', name: 'YouTube Growth Services', logo: '/assets/brand-icons/YouTube.png',
+        desc: 'UHQ YouTube subscribers, views & likes.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'YouTube Subscribers', price: 4.99, unit: '1,000' },
+          { label: 'YouTube Views', price: 3.99, unit: '1,000' },
+          { label: 'YouTube Likes', price: 2.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'telegram', category: 'social', name: 'Telegram Growth Services', logo: '/assets/brand-icons/Telegram.png',
+        desc: 'Fast Telegram channel members, views & likes.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Channel / Group Members', price: 4.99, unit: '1,000' },
+          { label: 'Post Views', price: 3.99, unit: '1,000' },
+          { label: 'Likes / Reactions', price: 3.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'twitch', category: 'social', name: 'Twitch Growth Services', logo: '/assets/brand-icons/Twitch.png',
+        desc: 'Affiliate-ready Twitch followers & live viewers.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Twitch Followers', price: 4.99, unit: '1,000' },
+          { label: 'Live Viewers (100 / 1 hr)', price: 3.99, unit: '100', fixedQty: true }
+        ]
+      },
+      {
+        id: 'facebook', category: 'social', name: 'Facebook Growth Services', logo: '/assets/brand-icons/Facebook.png',
+        desc: 'Clean Facebook followers, views, likes & members.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Profile / Page Followers', price: 3.99, unit: '1,000' },
+          { label: 'Video / Reel Views', price: 2.99, unit: '1,000' },
+          { label: 'Post / Photo Likes', price: 2.99, unit: '1,000' },
+          { label: 'Group Members', price: 3.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'threads', category: 'social', name: 'Threads Growth Services', logo: '/assets/brand-icons/Threads.png',
+        desc: 'High-retention Threads followers, likes & shares.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Threads Followers', price: 4.99, unit: '1,000' },
+          { label: 'Threads Likes', price: 3.99, unit: '1,000' },
+          { label: 'Threads Shares / Reposts', price: 3.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'snapchat', category: 'social', name: 'Snapchat Growth Services', logo: '/assets/brand-icons/Snapchat.png',
+        desc: 'Fast Snapchat subs, Story views & likes.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Snapchat Subs / Followers', price: 4.99, unit: '1,000' },
+          { label: 'Story / Spotlight Views', price: 2.99, unit: '1,000' },
+          { label: 'Spotlight Likes', price: 2.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'reddit', category: 'social', name: 'Reddit Growth Services', logo: '/assets/brand-icons/Reddit.png',
+        desc: 'Safe Reddit subreddit members, followers & upvotes.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Subreddit Members', price: 19.99, unit: '1,000' },
+          { label: 'Profile Followers', price: 19.99, unit: '1,000' },
+          { label: 'Post / Comment Upvotes', price: 7.99, unit: '100', fixedQty: true }
+        ]
+      },
+      {
+        id: 'linkedin', category: 'media', name: 'LinkedIn B2B Growth', logo: '/assets/brand-icons/LinkedIn.png',
+        desc: 'B2B LinkedIn authority, followers, likes & shares.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Company Page Followers', price: 27.99, unit: '1,000' },
+          { label: 'Profile Followers', price: 27.99, unit: '1,000' },
+          { label: 'Post Likes / Reactions', price: 17.99, unit: '1,000' },
+          { label: 'Post Shares / Reposts', price: 17.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'traffic', category: 'media', name: 'Website Traffic Services', logo: '/assets/server-logo.png?v=2',
+        desc: 'Trackable worldwide, geo-targeted & SEO visitors.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Worldwide Traffic (Standard)', price: 6.99, unit: '1,000' },
+          { label: 'Geo-Targeted (US / UK / EU)', price: 8.99, unit: '1,000' },
+          { label: 'Search Engine Traffic (SEO)', price: 11.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'spotify', category: 'media', name: 'Spotify Growth Services', logo: '/assets/brand-icons/Spotify.png',
+        desc: 'Safe Spotify plays, followers, saves & listeners.',
+        unitType: 'per1k',
+        variants: [
+          { label: 'Track / Album Plays', price: 8.99, unit: '1,000' },
+          { label: 'Artist Followers', price: 9.99, unit: '1,000' },
+          { label: 'Playlist Followers', price: 8.99, unit: '1,000' },
+          { label: 'Track Saves', price: 8.99, unit: '1,000' },
+          { label: 'Monthly Listeners', price: 12.99, unit: '1,000' }
+        ]
+      },
+      {
+        id: 'discord', category: 'accounts', name: 'Discord Aged Accounts', logo: '/assets/brand-icons/Discord.png',
+        desc: 'Full-access aged accounts (Email:Pass:Token).',
+        unitType: 'single',
+        variants: [
+          { label: '2024–2025 Aged Account', price: 3.99, unit: 'Account' },
+          { label: '2022–2023 Aged Account', price: 5.99, unit: 'Account' },
+          { label: '2020–2021 Aged Account', price: 9.99, unit: 'Account' },
+          { label: '2018–2019 Aged Account', price: 14.99, unit: 'Account' },
+          { label: '2017 Aged Account', price: 22.99, unit: 'Account' },
+          { label: '2016 Aged Account', price: 34.99, unit: 'Account' }
+        ]
+      },
+      {
+        id: 'bundles', category: 'accounts', name: 'Creator & Viral Bundles', logo: '/assets/server-logo.png?v=2',
+        desc: 'All-in-one follower, like & view growth packs.',
+        unitType: 'bundle',
+        variants: [
+          { label: 'Viral Kickstart (1K+1K+10K)', price: 9.99, unit: 'Bundle' },
+          { label: 'Creator Growth (5K+5K+50K)', price: 24.99, unit: 'Bundle' },
+          { label: 'Agency Authority (10K+10K+150K)', price: 49.99, unit: 'Bundle' }
+        ]
+      }
+    ];
+
+    let activeCategory = 'all';
+    let activeProduct = null;
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobile-drawer').classList.toggle('open', open);
+      document.getElementById('mobile-backdrop').classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-black', 'font-bold');
+        b.classList.add('bg-white/5', 'text-gray-300', 'border', 'border-white/10');
+      });
+      btn.classList.remove('bg-white/5', 'text-gray-300', 'border', 'border-white/10');
+      btn.classList.add('bg-white', 'text-black', 'font-bold');
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('shop-search').value = '';
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('shop-search').value = '';
+      const allBtn = document.querySelector('.cat-btn');
+      setCategory('all', allBtn);
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('shop-search').value.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', q.length === 0);
+
+      const list = products.filter(p => {
+        const catMatch = activeCategory === 'all' || p.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name,
+          p.desc,
+          p.category,
+          ...p.variants.map(v => v.label)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      renderProducts(list);
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      countEl.textContent = `Showing ${list.length} of ${products.length} services`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const minPrice = Math.min(...p.variants.map(v => v.price)).toFixed(2);
+        const previewLines = p.variants.slice(0, 3).map(v =>
+          `<div class="flex justify-between text-xs font-mono"><span class="text-gray-400">${v.label}</span><strong class="text-white">€${v.price.toFixed(2)} / ${v.unit}</strong></div>`
+        ).join('');
+        return `
+          <div class="luxury-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <img src="${p.logo}" alt="${p.name}" class="w-11 h-11 rounded-xl object-contain">
+                <span class="px-2.5 py-1 rounded-full silver-badge text-[10px] font-mono font-bold">From €${minPrice}</span>
+              </div>
+              <h3 class="text-lg font-sora font-extrabold text-white mb-1">${p.name}</h3>
+              <p class="text-xs text-gray-400 mb-4">${p.desc}</p>
+              <div class="space-y-2 border-t border-white/10 pt-3.5 mb-5">
+                ${previewLines}
+              </div>
+            </div>
+            <button type="button" onclick="openShopModal('${p.id}')" class="w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition">
+              Shop &amp; Choose Option →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openShopModal(productId) {
+      activeProduct = products.find(p => p.id === productId);
+      if (!activeProduct) return;
+
+      document.getElementById('modal-logo').src = activeProduct.logo;
+      document.getElementById('modal-badge').textContent = activeProduct.category.toUpperCase() + ' SERVICE';
+      document.getElementById('modal-title').textContent = activeProduct.name;
+      document.getElementById('copy-status').classList.add('hidden');
+
+      const varSel = document.getElementById('select-variant');
+      varSel.innerHTML = activeProduct.variants.map((v, i) =>
+        `<option value="${i}">${v.label} — €${v.price.toFixed(2)} / ${v.unit}</option>`
+      ).join('');
+
+      const qtySel = document.getElementById('select-qty');
+      if (activeProduct.unitType === 'single') {
+        qtySel.innerHTML = [1, 2, 5, 10].map(q => `<option value="${q}">${q} Account${q > 1 ? 's' : ''}${q >= 10 ? ' (15% Bulk Off)' : ''}</option>`).join('');
+      } else if (activeProduct.unitType === 'bundle') {
+        qtySel.innerHTML = `<option value="1">1× Bundle</option><option value="2">2× Bundles</option>`;
+      } else {
+        qtySel.innerHTML = [1, 2.5, 5, 10, 25].map(m => `<option value="${m}">${(m * 1000).toLocaleString()} (${m}× base)</option>`).join('');
+      }
+
+      recalcOrder();
+      document.getElementById('shop-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeShopModal() {
+      document.getElementById('shop-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function recalcOrder() {
+      if (!activeProduct) return;
+      const vIdx = parseInt(document.getElementById('select-variant').value, 10) || 0;
+      const variant = activeProduct.variants[vIdx];
+      const mult = parseFloat(document.getElementById('select-qty').value) || 1;
+      const payment = document.getElementById('select-payment').value;
+
+      let subtotal = variant.price * mult;
+      if (activeProduct.unitType === 'single' && mult >= 10) {
+        subtotal = subtotal * 0.85;
+      }
+      const total = payment === 'fiat' ? subtotal * 1.10 : subtotal;
+      document.getElementById('modal-total').textContent = '€' + total.toFixed(2);
+    }
+
+    function copyAndOpenTicket() {
+      if (!activeProduct) return;
+      const varSel = document.getElementById('select-variant');
+      const qtySel = document.getElementById('select-qty');
+      const paySel = document.getElementById('select-payment');
+      const total = document.getElementById('modal-total').textContent;
+
+      const summary =
+        `Product: ${activeProduct.name}\n` +
+        `Option: ${varSel.options[varSel.selectedIndex].text}\n` +
+        `Quantity: ${qtySel.options[qtySel.selectedIndex].text}\n` +
+        `Payment: ${paySel.options[paySel.selectedIndex].text}\n` +
+        `Estimated Total: ${total}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      document.getElementById('copy-status').classList.remove('hidden');
+      setTimeout(() => {
+        window.open(TICKET_URL, '_blank');
+      }, 450);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeShopModal();
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>

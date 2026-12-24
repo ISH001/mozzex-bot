@@ -1,1957 +1,246 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mozzex Capital — Institutional On-Chain Wealth & Managed Trading</title>
-  <meta name="description" content="Mozzex Capital provides hands-free on-chain trading pools with 100% live transparency on FOMO, disciplined risk controls, and client cashout autonomy. Founded by Claxy & Mozzari.">
+  <title>Mozzex Services — Digital Growth &amp; Social Boosts</title>
   <link rel="icon" type="image/png" href="/assets/server-logo.png?v=2">
-  <meta name="theme-color" content="#C0C0C0">
-
-  <!-- Google Fonts: Sora, Plus Jakarta Sans, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              platinum: {
-                DEFAULT: '#C0C0C0',
-                light: '#E2E8F0',
-                dark: '#718096',
-                border: 'rgba(255, 255, 255, 0.12)'
-              },
-              dark: {
-                DEFAULT: '#07070A',
-                card: '#0C0C10',
-                elevated: '#111117'
-              }
-            },
-            fontFamily: {
-              sora: ['"Sora"', 'sans-serif'],
-              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'monospace']
-            }
-          }
-        }
-      };
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@300;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --silver-glow: rgba(192, 192, 192, 0.15);
-      --border-light: rgba(255, 255, 255, 0.10);
-      --border-hover: rgba(255, 255, 255, 0.28);
-    }
-    body {
+    body { font-family: 'Inter', sans-serif; background: #07070A; color: #E5E7EB; overflow-x: hidden; }
+    .font-sora { font-family: 'Sora', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .bg-grid-subtle {
       background-color: #07070A;
-      color: #E2E8F0;
-      font-family: 'Sora', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
-    ::selection {
-      background: #FFFFFF;
-      color: #000000;
-    }
-
-    #spotlight-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
     .luxury-card {
-      background: rgba(12, 12, 16, 0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      background: linear-gradient(180deg, rgba(20, 20, 26, 0.88) 0%, rgba(12, 12, 16, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
     }
     .luxury-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 255, 255, 0.05);
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
     }
-
     .silver-badge {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E4E4E7;
     }
-
-    .chrome-gradient {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
-
-    .bg-grid-subtle {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 32px 32px;
+    .logo-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
     }
-
-    /* Comparison Widget Styling */
-    .zm-diff-grid-wrap {
-      position: relative;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-    .zm-diff-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 20px;
-      position: relative;
-      align-items: stretch;
-    }
-    .zm-vs-badge-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 25;
-    }
-    .zm-vs-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #07070A;
-      color: #07070A;
-      font-size: 13px;
-      font-weight: 800;
-      font-family: 'Sora', sans-serif;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4), 0 10px 25px rgba(0, 0, 0, 0.8);
-      user-select: none;
-      flex-shrink: 0;
-    }
-    @media (max-width: 860px) {
-      .zm-diff-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-      }
-      .zm-vs-badge-wrap {
-        margin: -25px auto;
-        position: relative;
-        z-index: 30;
-      }
-    }
-
-    .zm-diff-card-recommended {
-      background: linear-gradient(180deg, rgba(18, 18, 24, 0.95) 0%, rgba(12, 12, 16, 0.95) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      border-radius: 24px;
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 0 35px rgba(192, 192, 192, 0.08), 0 20px 50px rgba(0, 0, 0, 0.7);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .zm-diff-card-recommended::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    }
-    .zm-diff-card-recommended:hover {
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 0 45px rgba(192, 192, 192, 0.15), 0 24px 60px rgba(0, 0, 0, 0.8);
-      transform: translateY(-2px);
-    }
-
-    .zm-diff-card-avoid {
-      background: rgba(12, 12, 15, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      opacity: 0.88;
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .zm-diff-card-avoid:hover {
-      opacity: 0.98;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #07070A; }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    /* Scoped hidden rules */
-    .tab-view.hidden, #mobile-menu.hidden {
-      display: none !important;
-    }
-
-    /* Dedicated Desktop Navigation: Integrated directly into header */
-    .desktop-nav-bar {
-      display: flex !important;
-      align-items: center;
-      height: 100%;
-      gap: 2px;
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-    }
-    .mobile-burger-toggle {
-      display: none !important;
-    }
-
-    .tab-button {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      padding: 0 16px;
-      font-family: 'Sora', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      color: #94A3B8;
-      background: transparent !important;
-      border: none !important;
-      outline: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      user-select: none;
-    }
-
-    /* Apple/Linear subtle hover micro-pill */
-    .tab-button::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 4px;
-      right: 4px;
-      height: 36px;
-      transform: translateY(-50%);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      opacity: 0;
-      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
-      pointer-events: none;
-    }
-    .tab-button:hover::before {
-      opacity: 1;
-    }
-    .tab-button.active::before, .tab-button.tab-active::before {
-      opacity: 1;
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .tab-button:hover {
-      color: #FFFFFF;
-    }
-
-    .tab-button.active, .tab-button.tab-active {
-      color: #FFFFFF !important;
-      font-weight: 600;
-    }
-
-    /* Single Razor-Thin (2px) Silver-White Luminous Active Indicator Flush With Bottom Border */
-    .tab-button::after {
-      content: "";
-      position: absolute;
-      bottom: -1px; /* Flush with header's border-b */
-      left: 12px;
-      right: 12px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0.3) 100%);
-      border-radius: 2px 2px 0 0;
-      box-shadow: 0 -1px 8px rgba(255, 255, 255, 0.8), 0 0 16px rgba(192, 192, 192, 0.5);
-      opacity: 0;
-      transform: scaleX(0.3);
-      transform-origin: center;
-      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-
-    .tab-button.active::after, .tab-button.tab-active::after {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-    .tab-button:hover:not(.active)::after {
-      opacity: 0.35;
-      transform: scaleX(0.65);
-    }
-
-    /* Range Slider Styling */
-    input[type=range].luxury-slider {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 9999px;
-      outline: none;
-      transition: background 0.2s ease;
-    }
-    input[type=range].luxury-slider:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-    input[type=range].luxury-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #07070A;
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.8);
-      cursor: grab;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    input[type=range].luxury-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-    input[type=range].luxury-slider::-webkit-slider-thumb:active {
-      transform: scale(1.2);
-      cursor: grabbing;
-      box-shadow: 0 0 22px #FFFFFF, 0 2px 12px rgba(0, 0, 0, 1);
-    }
-    input[type=range].luxury-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #07070A;
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.8);
-      cursor: grab;
-    }
-
-    /* Motion & Transitions */
-    @keyframes tabFadeSlide {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.992);
-        filter: blur(4px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-    .tab-view:not(.hidden) {
-      animation: tabFadeSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Executive Scroll Progress Bar */
-    .scroll-progress-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, #FFFFFF 60%, rgba(255,255,255,0.85) 100%);
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-      transition: width 0.08s linear;
-      z-index: 60;
-      pointer-events: none;
-    }
-
-    /* Smooth Scroll Reveal for Sections & Cards */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    button, a {
-      transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    button:active, a:active {
-      transform: scale(0.98);
-    }
-
-    /* Mobile Breakpoint */
-    @media (max-width: 960px) {
-      .desktop-nav-bar {
-        display: none !important;
-      }
-      .mobile-burger-toggle {
-        display: flex !important;
-      }
-    }
-  
-    /* Animated FAQ Accordion (CSS Grid Row Transition) */
-    .faq-answer-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
-    }
-    .faq-item.open .faq-answer-wrap {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .faq-answer-inner {
-      overflow: hidden;
-    }
-    .faq-arrow {
+    .mobile-drawer {
+      transform: translateX(100%);
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .faq-item.open .faq-arrow {
-      transform: rotate(180deg);
+    .mobile-drawer.open {
+      transform: translateX(0);
     }
-
-    /* Inbuilt Glassmorphic Modal */
-    .mozzex-modal {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mozzex-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .mozzex-modal-panel {
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mozzex-modal.open .mozzex-modal-panel {
-      transform: translateY(0) scale(1);
-    }
-
-    /* Right-Side Slide-Over Mobile Drawer */
     .mobile-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.28s ease;
     }
     .mobile-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
-    .mobile-drawer {
-      transform: translateX(100%);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
-    }
-    .mobile-drawer.open {
-      transform: translateX(0);
-    }
-    .mobile-drawer .mobile-nav-item {
-      opacity: 0;
-      transform: translateX(14px);
-      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
-    }
-    .mobile-drawer.open .mobile-nav-item {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .mobile-drawer.open .mobile-nav-item:nth-child(1) { transition-delay: 0.04s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(2) { transition-delay: 0.07s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(3) { transition-delay: 0.10s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(4) { transition-delay: 0.13s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(5) { transition-delay: 0.16s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(6) { transition-delay: 0.19s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(7) { transition-delay: 0.22s; }
-    .mobile-drawer.open .mobile-nav-item:nth-child(8) { transition-delay: 0.25s; }
-
-    /* Smooth Gliding Nav Underglow Indicator */
-    .desktop-nav-bar {
-      position: relative;
-    }
-    .nav-glider {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      height: 2px;
-      width: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0.25) 100%);
-      border-radius: 2px 2px 0 0;
-      box-shadow: 0 -1px 10px rgba(255, 255, 255, 0.85), 0 0 18px rgba(192, 192, 192, 0.55);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), width 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 10;
-    }
-    .tab-button.active::after, .tab-button.tab-active::after {
-      opacity: 0 !important;
-    }
-
-    /* Hero Staggered Entrance */
-    @keyframes heroRise {
-      0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
-      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-    .hero-stagger-1 { animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
-    .hero-stagger-2 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
-    .hero-stagger-3 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
-    .hero-stagger-4 { animation: heroRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
-
-    /* Luxury Card Tactile Hover Lift */
-    .luxury-card {
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.32s ease;
-    }
-    .luxury-card:hover {
-      transform: translateY(-3px);
-    }
-
-    /* Back-to-Top Floating Pill */
-    .back-to-top-btn {
-      opacity: 0;
-      transform: translateY(14px) scale(0.95);
-      pointer-events: none;
-      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-    }
-    .back-to-top-btn.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
   </style>
 </head>
-<body class="bg-grid-subtle relative text-gray-200">
+<body class="bg-grid-subtle min-h-screen flex flex-col">
 
-  <!-- Interactive Silver Ambient Canvas -->
-  <canvas id="spotlight-canvas"></canvas>
-
-  <!-- Sticky Navbar (Clean, Zero Emojis, Pure Luxury Typography) -->
-  <header id="main-header" class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08] transition-all duration-300">
-    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-[#07070A]/85 backdrop-blur-2xl border-b border-white/[0.08]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      
-      <!-- Top Left: ONLY Logo and MOZZEX CAPITAL -->
-      <a href="#invest" onclick="event.preventDefault(); switchTab('invest')" class="flex items-center space-x-3.5 group cursor-pointer">
-        <div class="relative">
-          <img src="/assets/server-logo.png?v=2" alt="Mozzex Capital Logo" class="w-10 h-10 rounded-xl border border-white/20 shadow-md group-hover:border-white/50 transition-all duration-300 object-cover">
-          <div class="absolute inset-0 rounded-xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-        </div>
-        <span class="font-sora font-extrabold text-xl tracking-wider text-white">MOZZEX <span class="text-gray-400 font-light">CAPITAL</span></span>
+      <a href="/" class="flex items-center space-x-3 group">
+        <img src="/assets/server-logo.png?v=2" alt="Mozzex Services Logo" class="w-10 h-10 rounded-full border border-white/25 object-cover">
+        <span class="font-sora font-extrabold text-base sm:text-xl tracking-wider text-white">MOZZEX <span class="text-gray-400 font-light">SERVICES</span></span>
       </a>
 
-      <!-- Desktop Tab Bar (Integrated directly into header with single razor active indicator) -->
-      <nav class="desktop-nav-bar font-sora">
-        <div id="nav-glider" class="nav-glider"></div>
-        <button onclick="switchTab('invest')" id="tab-btn-invest" class="tab-button active">
-          Invest
-        </button>
-        <button onclick="scrollToWhyUs()" id="tab-btn-why-us" class="tab-button">
-          Why Us
-        </button>
-        <button onclick="switchTab('packages')" id="tab-btn-packages" class="tab-button">
-          Packages
-        </button>
-        <button onclick="switchTab('books')" id="tab-btn-books" class="tab-button">
-          Books
-        </button>
-        <button onclick="switchTab('vip')" id="tab-btn-vip" class="tab-button">
-          VIP Pass
-        </button>
-        <button onclick="switchTab('about')" id="tab-btn-about" class="tab-button">
-          About
-        </button>
-        <button onclick="switchTab('terms')" id="tab-btn-terms" class="tab-button">
-          Terms
-        </button>
-        <button onclick="switchTab('faq')" id="tab-btn-faq" class="tab-button">
-          FAQ
-        </button>
+      <nav class="hidden md:flex items-center space-x-7 text-xs font-sora font-semibold text-gray-300">
+        <a href="/" class="text-white transition">Home</a>
+        <a href="#why-us" class="hover:text-white transition">Why Us?</a>
+        <a href="/shop/" class="hover:text-white transition">Shop</a>
+        <a href="/terms/" class="hover:text-white transition">Terms</a>
       </nav>
 
-      <!-- Right Action & Hamburger for Mobile -->
-      <div class="flex items-center space-x-3">
-        <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="hidden sm:inline-flex px-5 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-white/10 transition items-center space-x-2">
-          <span>Enter Discord</span>
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+      <div class="flex items-center gap-2.5">
+        <a href="/shop/" class="px-4 sm:px-5 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition">
+          Shop
         </a>
-
-        <!-- Luxury Mobile Burger Button -->
-        <button onclick="toggleMobileMenu()" aria-label="Toggle Navigation" class="mobile-burger-toggle p-2.5 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition focus:outline-none">
-          <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
+        <a href="https://discord.com/channels/1580523400374255616/1580574682044960879" target="_blank" class="hidden sm:inline-block px-4 py-2.5 rounded-xl font-sora font-semibold text-xs uppercase tracking-wider border border-white/20 text-white hover:border-white/50 transition">
+          Ticket Desk ↗
+        </a>
+        <button type="button" onclick="toggleMobileMenu(true)" aria-label="Open menu" class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
-
     </div>
   </header>
 
-  <!-- Right-Side Slide-Over Mobile Drawer & Backdrop -->
-  <div id="mobile-backdrop" onclick="if(isMobileMenuOpen) toggleMobileMenu()" class="mobile-backdrop fixed inset-0 z-[85] bg-black/75 backdrop-blur-sm md:hidden"></div>
-  <aside id="mobile-menu" class="mobile-drawer fixed top-0 right-0 z-[90] h-full w-[285px] max-w-[82vw] bg-[#09090D]/98 backdrop-blur-2xl border-l border-white/15 shadow-[-20px_0_50px_rgba(0,0,0,0.85)] flex flex-col justify-between p-6 md:hidden">
+  <!-- Mobile Slide-Over Menu -->
+  <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="mobile-backdrop fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm md:hidden"></div>
+  <aside id="mobile-drawer" class="mobile-drawer fixed top-0 right-0 bottom-0 z-[100] w-72 bg-[#0B0B10] border-l border-white/15 p-6 flex flex-col justify-between md:hidden">
     <div>
-      <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
-        <span class="font-sora font-bold text-sm tracking-wider text-white">MOZZEX <span class="text-gray-400 font-light">MENU</span></span>
-        <button type="button" onclick="toggleMobileMenu()" aria-label="Close Menu" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+        <span class="font-sora font-extrabold text-sm tracking-wider text-white">MOZZEX SERVICES</span>
+        <button type="button" onclick="toggleMobileMenu(false)" aria-label="Close menu" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white">✕</button>
       </div>
-
-      <nav class="flex flex-col space-y-1.5 font-sora text-sm font-semibold tracking-wider">
-        <button onclick="mobileNav('invest')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-white hover:bg-white/[0.07]">Invest</button>
-        <button onclick="mobileNav('why-us')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">Why Us</button>
-        <button onclick="mobileNav('packages')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">Packages</button>
-        <button onclick="mobileNav('books')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">Books</button>
-        <button onclick="mobileNav('vip')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">VIP Pass</button>
-        <button onclick="mobileNav('about')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">About</button>
-        <button onclick="mobileNav('terms')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">Terms</button>
-        <button onclick="mobileNav('faq')" class="mobile-nav-item text-left py-3 px-4 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.07]">FAQ</button>
+      <nav class="flex flex-col space-y-2 font-sora text-sm font-semibold">
+        <a href="/" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-xl bg-white/10 text-white">Home</a>
+        <a href="#why-us" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Why Us?</a>
+        <a href="/shop/" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Shop All Services</a>
+        <a href="/terms/" class="px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Terms &amp; Conditions</a>
       </nav>
     </div>
-
-    <div class="pt-5 border-t border-white/10">
-      <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition text-center block shadow-lg shadow-white/10">
-        Enter Discord →
-      </a>
-    </div>
+    <a href="https://discord.com/channels/1580523400374255616/1580574682044960879" target="_blank" class="w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black text-center hover:bg-gray-200 transition">
+      Open Ticket Desk ↗
+    </a>
   </aside>
 
-  <!-- MAIN TAB CONTENT CONTAINER -->
-  <main class="min-h-screen">
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
 
-    <!-- ========================================== -->
-    <!-- TAB 1: INVEST, WHY US & SIMULATOR          -->
-    <!-- ========================================== -->
-    <div id="view-invest" class="tab-view">
-      
-      <!-- Hero Section -->
-      <section class="relative pt-8 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center z-10">
-        <div class="hero-stagger-1 inline-flex items-center space-x-2 px-3.5 sm:px-4 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-8 max-w-full">
-          <span class="w-2 h-2 flex-shrink-0 rounded-full bg-white shadow-[0_0_8px_#ffffff] animate-pulse"></span>
-          <span class="text-gray-200 sm:hidden">HANDS-FREE CAPITAL • CLAXY &amp; MOZZARI</span>
-          <span class="text-gray-200 hidden sm:inline">HANDS-FREE CAPITAL • FOUNDED BY CLAXY (CEO OF ZYLGMART.COM) &amp; MOZZARI</span>
+    <!-- Loadfront Hero: Left Text + Right Big Circular Logo -->
+    <section class="min-h-[calc(100vh-5rem)] py-12 sm:py-16 flex items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+
+        <!-- Left Side -->
+        <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full silver-badge text-[10px] sm:text-xs font-mono uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 flex-shrink-0 rounded-full bg-white animate-pulse"></span>
+            <span>INSTANT DELIVERY • 30-DAY WARRANTY • ZERO PASSWORD</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sora font-extrabold text-white tracking-tight leading-[1.08] mb-6">
+            Welcome to<br><span class="text-gray-400">Mozzex Services</span>
+          </h1>
+
+          <p class="text-gray-300 text-sm sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Your trusted digital storefront for high-retention social media growth, aged Discord accounts, and creator packages — delivered fast with zero password required.
+          </p>
+
+          <div class="flex flex-wrap justify-center lg:justify-start gap-3.5">
+            <a href="/shop/" class="px-8 py-4 rounded-xl font-sora font-bold text-xs sm:text-sm uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition shadow-lg shadow-white/5">
+              Shop Services →
+            </a>
+            <a href="#why-us" class="px-8 py-4 rounded-xl font-sora font-semibold text-xs sm:text-sm uppercase tracking-wider border border-white/20 text-white hover:border-white/50 transition">
+              Why Us? ↓
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 mt-10 pt-8 border-t border-white/10">
+            <div>
+              <div class="text-xl sm:text-2xl font-sora font-extrabold text-white">15+</div>
+              <div class="text-[11px] font-mono text-gray-400 uppercase mt-0.5">Platforms</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-sora font-extrabold text-white">30-Day</div>
+              <div class="text-[11px] font-mono text-gray-400 uppercase mt-0.5">Warranty</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-sora font-extrabold text-white">0% Fee</div>
+              <div class="text-[11px] font-mono text-gray-400 uppercase mt-0.5">On Crypto</div>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-stagger-2 text-[31px] sm:text-6xl lg:text-7xl font-sora font-extrabold tracking-tight chrome-gradient leading-[1.14] mb-5 sm:mb-6">
-          Institutional On-Chain Wealth, <br class="hidden sm:inline">
-          <span class="text-white">Completely Hands-Free.</span>
-        </h1>
+        <!-- Right Side: Big Circle Logo -->
+        <div class="lg:col-span-5 flex items-center justify-center order-1 lg:order-2">
+          <div class="relative flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-white/[0.06] blur-3xl scale-110 pointer-events-none"></div>
+            <div class="logo-float relative w-56 h-56 sm:w-72 sm:h-72 lg:w-[23rem] lg:h-[23rem] rounded-full p-2.5 border border-white/25 bg-gradient-to-b from-white/15 via-white/5 to-transparent shadow-2xl">
+              <div class="w-full h-full rounded-full overflow-hidden border border-white/20 bg-[#07070A] flex items-center justify-center">
+                <img src="/assets/server-logo.png?v=2" alt="Mozzex Services" class="w-full h-full object-cover rounded-full">
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <p class="hero-stagger-3 text-gray-300 text-[13px] sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed mb-7 sm:mb-8">
-          You choose your allocation tier. We trade on your behalf using strict risk rules, years of market experience, and 100% on-chain blockchain proof. Co-founded by <strong>Claxy</strong> (Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, 500+ verified vouches) and <strong>Mozzari</strong> (trench warfare specialist). We split net profits 50/50 with a strict 30% stop-loss floor to preserve capital.
+      </div>
+    </section>
+
+    <!-- Why Us? Section on Scroll -->
+    <section id="why-us" class="py-16 sm:py-24 border-t border-white/10 scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="px-3.5 py-1.5 rounded-full silver-badge text-[10px] font-mono uppercase tracking-widest">Built For Speed &amp; Safety</span>
+        <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-4 mb-4">Why Us?</h2>
+        <p class="text-gray-400 text-xs sm:text-base leading-relaxed">
+          Everything at Mozzex Services is engineered for clean delivery, transparent pricing, and zero account risk.
         </p>
+      </div>
 
-        <div class="hero-stagger-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          <button onclick="switchTab('packages')" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-sora font-bold text-sm bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 shadow-xl shadow-white/10 transition">
-            View Managed Packages (€35 - Custom)
-          </button>
-          <button onclick="scrollToWhyUs()" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl font-sora font-semibold text-sm border border-white/20 hover:border-white/50 text-white bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md hover:-translate-y-0.5 active:translate-y-0 transition">
-            Why Mozzex Capital?
-          </button>
-        </div>
-
-        <!-- Metric Badges -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto mt-10 sm:mt-16">
-          <div class="luxury-card p-5 sm:p-6 rounded-2xl text-center relative overflow-hidden group">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-white/40 transition"></div>
-            <div class="text-2xl sm:text-3xl font-sora font-extrabold text-white tracking-tight">50 / 50</div>
-            <div class="text-[11px] text-gray-400 mt-1 uppercase font-mono tracking-wider">Profit Split</div>
-            <div class="text-[10px] text-gray-500 font-mono mt-0.5">Desk / Client Share</div>
-          </div>
-          <div class="luxury-card p-5 sm:p-6 rounded-2xl text-center relative overflow-hidden group">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-white/40 transition"></div>
-            <div class="text-2xl sm:text-3xl font-sora font-extrabold text-white tracking-tight">500+</div>
-            <div class="text-[11px] text-gray-400 mt-1 uppercase font-mono tracking-wider">Verified Vouches</div>
-            <div class="text-[10px] text-gray-400 font-mono mt-0.5">Claxy • CEO Zylgmart.com</div>
-          </div>
-          <div class="luxury-card p-5 sm:p-6 rounded-2xl text-center relative overflow-hidden group">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-white/40 transition"></div>
-            <div class="text-2xl sm:text-3xl font-sora font-extrabold text-white tracking-tight">Controlled</div>
-            <div class="text-[11px] text-gray-400 mt-1 uppercase font-mono tracking-wider">Stop-Loss Floor</div>
-            <div class="text-[10px] text-gray-500 font-mono mt-0.5">~70% Capital Guard</div>
-          </div>
-          <div class="luxury-card p-5 sm:p-6 rounded-2xl text-center relative overflow-hidden group">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-white/40 transition"></div>
-            <div class="text-2xl sm:text-3xl font-sora font-extrabold text-white tracking-tight">0% Fees</div>
-            <div class="text-[11px] text-gray-400 mt-1 uppercase font-mono tracking-wider">On Crypto Deposits</div>
-            <div class="text-[10px] text-gray-500 font-mono mt-0.5">Direct Desk Ingestion</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- WHY US (COMPARISON WIDGET: MOZZEX VS OTHERS) -->
-      <section id="why-us" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10 border-t border-white/10">
-        <div class="text-center mb-16">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            The Difference
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-4 tracking-tight">
-            Why Mozzex Capital?
-          </h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">
-            See how disciplined desk execution compares to emotional retail trading and blind signal channels.
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        <div class="luxury-card rounded-3xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white font-mono font-bold text-sm mb-5">01</div>
+          <h3 class="text-lg font-sora font-extrabold text-white mb-2">Zero Password</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            We only require your public username or post link. You never share passwords, logins, or 2FA access.
           </p>
         </div>
 
-        <div class="zm-diff-grid-wrap relative max-w-5xl mx-auto">
-          <div class="zm-diff-grid">
-            
-            <!-- Recommended Card: Mozzex Capital -->
-            <div class="zm-diff-card-recommended">
-              <div>
-                <div class="flex items-center space-x-3.5 mb-6">
-                  <img src="/assets/server-logo.png?v=2" alt="Mozzex Capital Logo" class="w-12 h-12 rounded-xl border border-white/30 shadow-[0_0_20px_rgba(255,255,255,0.15)] object-cover flex-shrink-0">
-                  <div>
-                    <div class="inline-block px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-mono font-bold uppercase tracking-widest text-white mb-0.5">RECOMMENDED</div>
-                    <h3 class="font-sora font-extrabold text-white text-xl tracking-tight">Mozzex Capital</h3>
-                  </div>
-                </div>
-
-                <div class="space-y-4 text-xs">
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>Proven Commercial Trust (Zylgmart.com):</strong> Co-founded by <strong>Claxy</strong>, Founder & CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a> with over <strong>$10,000+ USD in net sales</strong> and <strong>500+ verified vouches</strong> since 2024 (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>).</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>Specialized Dual-Desk Strategy:</strong> Claxy scouts macro narratives & executes large capital allocations ($250 to $1K+), while Mozzari works the fast-paced trenches & scales small capital ($10 to $100).</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>100% On-Chain Proof:</strong> Every token entry, contract address, exit, and PnL update is logged with direct blockchain transaction signatures and Solscan links in your private Discord ticket. Zero secret trades.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>Strict 30% Stop-Loss Protection:</strong> If a trade goes against us, we cut it at a 30% loss to save ~70% of your capital. You never hold into a 100% wipeout.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>50/50 Net Profit Split & Autonomy:</strong> We only earn when you win. Whenever the account hits profit, you choose whether to cash out or let it run. Zero upfront fees.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5 shadow-sm">✓</span>
-                    <span class="text-gray-200"><strong>Direct Talk with Founders:</strong> Private 1-on-1 Discord support tickets directly with Claxy & Mozzari.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-white/10 text-center">
-                <button onclick="switchTab('packages')" class="w-full py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition shadow-lg shadow-white/10">
-                  Choose Your Allocation Package
-                </button>
-              </div>
-            </div>
-
-            <!-- Floating Center VS Badge -->
-            <div class="zm-vs-badge-wrap">
-              <div class="zm-vs-badge">VS</div>
-            </div>
-
-            <!-- Avoid Card: Others / Trading Alone -->
-            <div class="zm-diff-card-avoid">
-              <div>
-                <div class="flex items-center space-x-3.5 mb-6">
-                  <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center font-mono font-bold text-base flex-shrink-0">
-                    ✕
-                  </div>
-                  <div>
-                    <div class="inline-block px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-[10px] font-mono font-bold uppercase tracking-widest text-red-400 mb-0.5">AVOID</div>
-                    <h3 class="font-sora font-extrabold text-gray-400 text-xl tracking-tight">Trading Alone / Other Groups</h3>
-                  </div>
-                </div>
-
-                <div class="space-y-4 text-xs">
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>Emotional FOMO & Panic:</strong> Buying green tops and selling bottoms in panic.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>No 24/7 Monitoring:</strong> Sleeping while developers dump or unbind liquidity pools.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>Holding to Zero:</strong> Refusing small losses until the wallet drops by -99% or -100%.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>Exit Liquidity Traps:</strong> Signal groups dumping their own bags on subscribers.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>Black Box Operations:</strong> No verifiable on-chain live portfolio links.</span>
-                  </div>
-                  <div class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">✕</span>
-                    <span class="text-gray-400"><strong>Unresponsive Support:</strong> Anonymous admins who ghost or delete chats during losses.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-white/5 text-center flex items-center justify-center h-[50px] rounded-xl bg-red-500/[0.04] border border-red-500/10">
-                <div class="text-[11px] font-mono text-red-300 font-medium tracking-wide uppercase">High Risk • Unregulated • High Failure Rate</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- Variable Profit Milestone Calculator -->
-      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10 border-t border-white/10">
-        <div class="luxury-card rounded-3xl p-8 sm:p-12 border border-white/20">
-          <div class="text-center mb-8">
-            <span class="px-3 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-wider">
-              Variable Milestone Simulation
-            </span>
-            <h2 class="text-3xl font-sora font-bold text-white mt-2">Interactive Profit & Split Calculator</h2>
-            <p class="text-gray-400 text-xs sm:text-sm mt-1 max-w-xl mx-auto">
-              Profit in on-chain trading is variable and never guaranteed. Choose your capital and select a realistic profit target to simulate your take-home payout when you choose to cash out.
-            </p>
-          </div>
-
-          <!-- Step 1: Capital Allocation Slider & Presets -->
-          <div class="mb-8">
-            <div class="flex justify-between items-center mb-3">
-              <span class="text-xs font-mono uppercase text-gray-400">1. Capital Allocation:</span>
-              <span id="sliderValueText" class="text-2xl font-sora font-extrabold text-white">€100 EUR</span>
-            </div>
-            <input type="range" id="depositSlider" min="35" max="1000" step="5" value="100" class="luxury-slider">
-            <div class="flex justify-between text-[10px] text-gray-500 font-mono mt-2">
-              <span>€35 (Starter)</span>
-              <span>€150 (Pro)</span>
-              <span>€500</span>
-              <span>€1,000+ (Custom)</span>
-            </div>
-            <!-- Quick Preset Pills -->
-            <div class="flex flex-wrap gap-2 mt-3.5 justify-center text-[11px] font-mono">
-              <button onclick="setSliderValue(35)" id="preset-btn-35" class="preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">€35</button>
-              <button onclick="setSliderValue(50)" id="preset-btn-50" class="preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">€50</button>
-              <button onclick="setSliderValue(100)" id="preset-btn-100" class="preset-btn px-3 py-1 rounded-lg bg-white text-black font-bold border border-white transition">€100</button>
-              <button onclick="setSliderValue(150)" id="preset-btn-150" class="preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">€150</button>
-              <button onclick="setSliderValue(200)" id="preset-btn-200" class="preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">€200</button>
-              <button onclick="setSliderValue(500)" id="preset-btn-500" class="preset-btn px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">€500</button>
-            </div>
-          </div>
-
-          <!-- Step 2: Target Profit Options (10% to 50%) -->
-          <div class="mb-8 p-5 rounded-2xl bg-white/[0.03] border border-white/10">
-            <div class="flex justify-between items-center mb-3">
-              <span class="text-xs font-mono uppercase text-gray-400">2. Select Profit Milestone:</span>
-              <span id="displayRatePercent" class="text-xs font-mono text-white bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">+20% Trade Gain</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              <button onclick="setProfitRate(0.10)" id="rate-btn-10" class="rate-btn py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
-                +10%
-              </button>
-              <button onclick="setProfitRate(0.20)" id="rate-btn-20" class="rate-btn py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition bg-white text-black shadow-md border border-white">
-                +20%
-              </button>
-              <button onclick="setProfitRate(0.30)" id="rate-btn-30" class="rate-btn py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
-                +30%
-              </button>
-              <button onclick="setProfitRate(0.40)" id="rate-btn-40" class="rate-btn py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
-                +40%
-              </button>
-              <button onclick="setProfitRate(0.50)" id="rate-btn-50" class="rate-btn py-2.5 px-3 rounded-xl text-xs font-mono font-bold transition bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
-                +50%
-              </button>
-            </div>
-            <div class="text-[10px] text-gray-400 font-mono text-center mt-2.5">
-              Profit is variable and cannot be guaranteed. When our trades hit your selected milestone, you choose whether to cash out or continue.
-            </div>
-          </div>
-
-          <!-- Step 3: Breakdown Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-center">
-              <span class="text-[10px] uppercase font-mono text-gray-400 block">Gross Trade Gain</span>
-              <div id="estTotalProfit" class="text-lg font-sora font-bold text-white mt-1">+€20.00</div>
-              <span class="text-[9px] text-gray-500 font-mono">On-Chain Gain</span>
-            </div>
-            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-center">
-              <span class="text-[10px] uppercase font-mono text-gray-400 block">Mozzex Desk (50%)</span>
-              <div id="estMozzexShare" class="text-lg font-sora font-bold text-gray-400 mt-1">€10.00</div>
-              <span class="text-[9px] text-gray-500 font-mono">Performance Fee</span>
-            </div>
-            <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-center">
-              <span class="text-[10px] uppercase font-mono text-gray-400 block">Your Profit (50%)</span>
-              <div id="estClientNetProfit" class="text-lg font-sora font-bold text-white mt-1">+€10.00</div>
-              <span class="text-[9px] text-gray-500 font-mono">Pure Net Profit</span>
-            </div>
-            <div class="p-4 rounded-xl bg-white/10 border border-white/30 text-center shadow-lg shadow-white/5 relative overflow-hidden">
-              <span class="text-[10px] uppercase font-mono text-white font-bold block">Your Total Payout</span>
-              <div id="estClientPayout" class="text-xl font-sora font-extrabold text-white mt-1">€110.00</div>
-              <span class="text-[9px] text-gray-300 font-mono">Principal + Net Profit</span>
-            </div>
-          </div>
-
-          <!-- Cashout Notice Callout -->
-          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-center text-xs text-gray-300 mb-6 font-mono">
-            <strong>Remember:</strong> We do NOT guarantee profit. If a trade encounters adverse conditions, we cut the trade at our strict stop-loss floor to protect capital. When in profit, you decide when to cash out.
-          </div>
-
-          <div class="text-center">
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="inline-block w-full sm:w-auto px-8 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition shadow-lg shadow-white/10">
-              Start This Allocation on Discord
-            </a>
-          </div>
-        </div>
-      </section>
-
-          </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 2: MANAGED PACKAGES                    -->
-    <!-- ========================================== -->
-    <div id="view-packages" class="tab-view border-t border-white/10">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            Hands-Free Tiers
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">Managed Investment Packages</h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">Choose the tier that fits your budget. Every package includes a personal live on-chain tracking link.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Tier 01: €35 -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border border-white/10 hover:border-white/30 transition-all">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 01 • Starter</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">€35 EUR</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">24 – 48 Hours Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Mozzari (Trenches)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Stop-Loss Floor:</span> <strong class="text-gray-200">30% Max Drawdown</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 text-white border border-white/20 hover:bg-white hover:text-black transition text-center block">
-              Start €35 Package
-            </a>
-          </div>
-
-          <!-- Tier 02: €50 -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border border-white/10 hover:border-white/30 transition-all">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 02 • Growth</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">€50 EUR</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">3 – 5 Days Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Mozzari (Trenches)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Stop-Loss Floor:</span> <strong class="text-gray-200">30% Max Drawdown</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 text-white border border-white/20 hover:bg-white hover:text-black transition text-center block">
-              Start €50 Package
-            </a>
-          </div>
-
-          <!-- Tier 03: €100 -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border border-white/10 hover:border-white/30 transition-all">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 03 • Standard</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">€100 EUR</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">3 – 5 Days Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Mozzari (Trenches)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Tracking:</span> <strong class="text-gray-200">On-Chain Signatures</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 text-white border border-white/20 hover:bg-white hover:text-black transition text-center block">
-              Start €100 Package
-            </a>
-          </div>
-
-          <!-- Tier 04: €150 (Popular) -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border-2 border-white/40 shadow-xl relative overflow-hidden bg-gradient-to-b from-white/[0.06] to-transparent">
-            <div class="absolute top-3 right-3 px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-white text-black">POPULAR</div>
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 04 • Pro Desk</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">€150 EUR</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">5 – 7 Days Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Claxy (Narratives)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Alpha Calls:</span> <strong class="text-white">VIP Alpha Included</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center block shadow-lg shadow-white/10">
-              Start €150 Package
-            </a>
-          </div>
-
-          <!-- Tier 05: €200 -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border border-white/10 hover:border-white/30 transition-all">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 05 • Executive</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">€200 EUR</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">5 – 7 Days Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Claxy (Narratives)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Tracking:</span> <strong class="text-gray-200">Ticket &amp; Solscan Log</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 text-white border border-white/20 hover:bg-white hover:text-black transition text-center block">
-              Start €200 Package
-            </a>
-          </div>
-
-          <!-- Tier 06: Custom Amounts -->
-          <div class="luxury-card rounded-3xl p-7 flex flex-col justify-between border border-white/25 hover:border-white/45 transition-all">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-widest text-gray-400">Tier 06 • Bespoke</div>
-              <h3 class="text-2xl font-sora font-extrabold text-white mt-1">Custom (€200+)</h3>
-              <span class="text-xs text-gray-400 font-mono block mt-1 mb-6">7 – 14 Days / Custom Term</span>
-              <div class="space-y-2 text-xs border-t border-white/10 pt-4">
-                <div class="flex justify-between"><span class="text-gray-400">Profit Split:</span> <strong class="text-white">50% Client / 50% Desk</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Capital Returned:</span> <strong class="text-white">100% Principal</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Desk Lead:</span> <strong class="text-white">Claxy (Large Capital)</strong></div>
-                <div class="flex justify-between"><span class="text-gray-400">Support:</span> <strong class="text-white">Direct Line to Founders</strong></div>
-              </div>
-            </div>
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="mt-8 w-full py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white/10 text-white border border-white/20 hover:bg-white hover:text-black transition text-center block">
-              Request Custom Amount
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 3: THE 3 CORE MASTER BOOKS (PURCHASE GATED) -->
-    <div id="view-books" class="tab-view border-t border-white/10">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            Proprietary Mozzex Knowledge Vault • 3 Core Master Handbooks
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">
-            The 3 Core Master Books
-          </h2>
-          <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
-            From zero to hero memecoin trading, mathematical profit scaling, and the complete anti-scam tool arsenal. Authored by Claxy & Mozzari.
+        <div class="luxury-card rounded-3xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white font-mono font-bold text-sm mb-5">02</div>
+          <h3 class="text-lg font-sora font-extrabold text-white mb-2">Fast Delivery</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Streamlined fulfillment across TikTok, Instagram, X, YouTube, Spotify, Discord accounts, and more.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-
-          <!-- Book 01 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 01</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">The Zero to Hero Memecoin Starter Blueprint</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">From Complete Beginner to Confident On-Chain Trader</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                The foundational handbook: Cold storage defense, burner wallet architecture, Raydium AMM bonding curves, 1m/5m chart movement analysis, the 2% bankroll rule, and the honest truth on why beginners should NOT use Axiom.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ The Concert Ticket Analogy for AMMs & bonding curves</div>
-                <div>✓ Cold storage & 3-Tier burner wallet architecture</div>
-                <div>✓ The Auction Scalper Analogy: slippage & MEV defense</div>
-                <div>✓ Why FOMO is superior to complex Axiom</div>
-                <div>✓ Curated "Who to Follow" Directory: Orangie, Rasmr, PFC</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 01 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Book 02 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 02</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">The Master Profit System & Risk Mastery</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">The Mathematical Formula to Become Truly Profitable</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                Stop round-tripping gains to zero. Master the Sacred 2x Initial Out rule, systematic scaling ladders (2x, 3.5x, 5x, 10x), the strict 30% stop-loss floor, moonbagging generational narratives, and Friday cashouts.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ Breaking the round-trip dopamine trap</div>
-                <div>✓ The Sacred 2x Initial Out rule (100% risk-free)</div>
-                <div>✓ Systematic profit scaling ladders (2x, 3.5x, 5x, 10x)</div>
-                <div>✓ Strict 30% stop-loss capital floor</div>
-                <div>✓ How to safely track the FOMO Top 100 Leaderboard</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 02 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Book 03 -->
-          <div class="luxury-card rounded-2xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all">
-            <div>
-              <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-bold">VOL. 03</span>
-                <span class="text-white font-bold text-sm">$20 USD</span>
-              </div>
-              <h3 class="font-sora font-extrabold text-xl text-white mb-2">Trench Warfare & The Anti-Scam Tool Arsenal</h3>
-              <div class="text-[11px] font-mono text-zinc-400 mb-3">BubbleMaps, LarpCheck, Glint & DexScreener</div>
-              <p class="text-xs text-gray-300 leading-relaxed mb-4">
-                Pro combat intelligence: BubbleMaps bundle unmasking ("concentrated bubbles = DO NOT BUY"), LarpCheck.app dev forensics, Glint.trade sub-second execution, J7Tracker narrative discovery, and the Orangie/Rasmr/PFC alpha playbook.
-              </p>
-              <div class="space-y-1.5 text-[11px] font-mono text-gray-400 border-t border-white/10 pt-3 mb-5">
-                <div>✓ BubbleMaps: "Big concentrated bubbles = DO NOT BUY"</div>
-                <div>✓ LarpCheck.app: Auditing serial rug devs in 15s</div>
-                <div>✓ Glint.trade: Sub-second private mempool routing</div>
-                <div>✓ Master Playbooks: Orangie, Rasmr & PFC Alpha Frameworks</div>
-                <div>✓ 60-Second Go / No-Go pre-flight combat checklist</div>
-                <div>✓ Exactly 30 Editorial Master Pages (PDF + Word)</div>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-white/10">
-              <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-3 px-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition text-center flex items-center justify-center space-x-2 shadow-lg shadow-white/5">
-                <span>Order Volume 03 ($20 USD)</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-              <div class="text-[10px] font-mono text-gray-500 text-center mt-2 flex items-center justify-center space-x-1.5">
-                <svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
-                <span>Delivered as exclusive PDF in private ticket</span>
-              </div>
-            </div>
-          </div>
-  
-        </div>
-
-
-        <!-- 3-Book Master Trilogy Bundle Banner (51+ Pages) -->
-        <div class="luxury-card rounded-3xl p-8 sm:p-12 border-2 border-white/30 text-center relative overflow-hidden bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-transparent shadow-2xl mt-8">
-          <div class="inline-block px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest text-white mb-3">
-            BEST VALUE • 3-BOOK TRILOGY BUNDLE • SAVE $25
-          </div>
-          <h3 class="text-3xl sm:text-4xl font-sora font-extrabold text-white mt-1 mb-2">
-            The Complete On-Chain Trilogy Compendium
-          </h3>
-          <p class="text-gray-300 text-xs sm:text-sm max-w-2xl mx-auto mb-6 leading-relaxed">
-            Get all 3 master volumes (<strong>exactly 30 pages each, 90 pages total</strong>) in matching executive silver, black & white layout. Includes both PDF & Word (.docx) editions with Orangie, Rasmr & PFC video study breakdowns and FOMO Top 100 Leaderboard forensics.
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="w-full py-4 rounded-xl font-sora font-extrabold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] transition shadow-xl shadow-white/10 flex items-center justify-center space-x-2">
-              <span>Order 3-Book Trilogy ($35 USD)</span>
-              <span class="text-gray-500 line-through text-[11px] font-normal">$60</span>
-            </a>
-          </div>
-          <div class="text-[10px] font-mono text-gray-400 text-center mt-3">
-            ✓ Instant private delivery of all 3 PDFs + Word (.docx) documents (90 Pages Total) in your private Discord ticket
-          </div>
-        </div>
-  
-      </section>
-    </div>
-
-    <!-- TAB 4: LIFETIME VIP MEMBERSHIP ($50 USD)   -->
-    <!-- ========================================== -->
-    <div id="view-vip" class="tab-view border-t border-white/10">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
-        <div class="luxury-card rounded-3xl p-8 sm:p-14 border-2 border-white/35 shadow-2xl relative overflow-hidden">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <span class="px-3 py-1 rounded-full silver-badge text-[10px] font-mono uppercase tracking-wider">
-                One-Time Payment • No Monthly Fees Ever
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-sora font-extrabold text-white mt-3">
-                Mozzex VIP Lifetime Pass
-              </h2>
-              <p class="text-gray-400 text-sm mt-1">Want to learn to trade yourself? Get our books, trading tools & signals for life.</p>
-            </div>
-            <div class="text-left md:text-right">
-              <div class="text-4xl font-sora font-extrabold text-white">$50 <span class="text-sm font-normal text-gray-400">USD</span></div>
-              <div class="text-xs text-gray-300 font-mono mt-1">✓ Lifetime Access Included</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-8">
-            <div>
-              <h4 class="text-xs font-mono uppercase tracking-widest text-white mb-3">1. All 3 Master Books Included FREE ($60 Value)</h4>
-              <ul class="space-y-2 text-xs text-gray-300">
-                <li>• <strong>"Vol. 1: The Zero to Hero Memecoin Starter Blueprint"</strong> — Full wallet defense & AMM mechanics.</li>
-                <li>• <strong>"Vol. 2: The Master Profit System & Risk Mastery"</strong> — The 2x rule, scaling ladders & 30% stop-loss.</li>
-                <li>• <strong>"Vol. 3: Trench Warfare & The Anti-Scam Tool Arsenal"</strong> — BubbleMaps, LarpCheck, Glint & DexScreener.</li>
-                <li>• <strong>PLUS: The 51-Page Grand Master Compendium PDF</strong> included at zero extra cost.</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="text-xs font-mono uppercase tracking-widest text-white mb-3">2. Private Trading Tools & Trench Setup</h4>
-              <ul class="space-y-2.5 text-xs text-gray-300">
-                <li class="flex items-start space-x-2"><span class="text-white font-bold">•</span><span><strong>Axiom Best Trenching Setup:</strong> Custom setup specifically tuned to scan tokens fast and find winning runners early in the memecoin trenches.</span></li>
-                <li class="flex items-start space-x-2"><span class="text-white font-bold">•</span><span><strong>Private Anti-Rug Protection Tools:</strong> Scanners that check smart contracts and liquidity locks so you never get rugged or trapped.</span></li>
-                <li class="flex items-start space-x-2"><span class="text-white font-bold">•</span><span><strong>Always Buy The Right Ticker:</strong> Tools and filters that verify the real token contract address instantly so you never buy fake scam copycats.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10 mb-8">
-            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <h4 class="text-xs font-mono uppercase tracking-widest text-white mb-2">3. Coins We Personally Buy</h4>
-              <p class="text-xs text-gray-400 leading-relaxed">Direct access to our private '#vip-alpha' channel where we share the exact coins we are personally buying with our own capital, backed by heavy research, market experience, and clear entry/exit plans.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <h4 class="text-xs font-mono uppercase tracking-widest text-white mb-2">4. Direct Line with Founders Claxy & Mozzari</h4>
-              <p class="text-xs text-gray-400 leading-relaxed">Founders Claxy & Mozzari personally guide you in a private ticket to set up your wallet, trading tools, and the FOMO trading platform so you are ready to trade with confidence.</p>
-            </div>
-          </div>
-
-          <div class="text-center">
-            <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="inline-block px-10 py-4 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 transition shadow-xl shadow-white/10">
-              Get Lifetime VIP Pass For $50
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 5: ABOUT US                            -->
-    <!-- ========================================== -->
-    <div id="view-about" class="tab-view border-t border-white/10">
-      <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
-        <div class="text-center mb-10">
-          <span class="px-3.5 py-1 rounded-full silver-badge text-[11px] font-mono uppercase tracking-widest">
-            Who We Are
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-sora font-extrabold text-white mt-3">
-            Meet the Founders
-          </h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-2">
-            Two specialized desks — macro narrative scouting &amp; agile trench execution — built on transparent on-chain discipline.
+        <div class="luxury-card rounded-3xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white font-mono font-bold text-sm mb-5">03</div>
+          <h3 class="text-lg font-sora font-extrabold text-white mb-2">30-Day Warranty</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            All eligible services include 30-day replacement protection and store credit support for qualified issues.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <div class="luxury-card rounded-2xl p-6 border border-white/15 hover:border-white/35 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-black font-mono text-[10px] font-bold uppercase">Co-Founder • Macro</span>
-              <a href="https://zylgmart.com" target="_blank" class="text-[11px] font-mono text-gray-300 hover:text-white underline">Zylgmart.com ↗</a>
-            </div>
-            <h3 class="text-xl font-sora font-extrabold text-white">Claxy</h3>
-            <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-              Founder &amp; CEO of <strong>Zylgmart.com</strong> — backed by a <strong>1,500+ member Discord community</strong>, <strong>hundreds of satisfied customers</strong> &amp; an <strong>Excellent Trustpilot-verified rating</strong>. Leads macro narrative scouting and larger allocations (€150+).
-            </p>
-          </div>
-
-          <div class="luxury-card rounded-2xl p-6 border border-white/15 hover:border-white/35 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 border border-white/20 font-mono text-[10px] font-bold uppercase">Co-Founder • Trenches</span>
-              <span class="text-[11px] font-mono text-gray-400">On-Chain Execution</span>
-            </div>
-            <h3 class="text-xl font-sora font-extrabold text-white">Mozzari</h3>
-            <p class="text-xs text-gray-300 mt-2 leading-relaxed">
-              Trench warfare &amp; small-account specialist. Leads high-speed early-stage memecoin entries, anti-rug contract auditing, and scaling starter/growth pools (€35–€100).
-            </p>
-          </div>
+        <div class="luxury-card rounded-3xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white font-mono font-bold text-sm mb-5">04</div>
+          <h3 class="text-lg font-sora font-extrabold text-white mb-2">Ticket Security</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Every order is handled inside official Discord tickets — Crypto (0% fee), PayPal, and Card accepted.
+          </p>
         </div>
+      </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onclick="openModal('modal-about')" class="px-6 py-3 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition">
-            Know More About Us →
-          </button>
-          <a href="https://discord.gg/zylgmart" target="_blank" class="px-6 py-3 rounded-xl font-sora font-semibold text-xs uppercase tracking-wider border border-white/20 text-white hover:border-white/50 hover:bg-white/[0.06] transition">
-            500+ Verified Vouches ↗
+      <!-- Bottom CTA Strip -->
+      <div class="luxury-card rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-sora font-extrabold text-white mb-2">Ready to place an order?</h3>
+          <p class="text-xs sm:text-sm text-gray-400">Browse all 15 service categories, filter by platform, and calculate your exact order total.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 flex-shrink-0">
+          <a href="/shop/" class="px-7 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-gray-200 transition">
+            Open Shop →
+          </a>
+          <a href="/terms/" class="px-7 py-3.5 rounded-xl font-sora font-semibold text-xs uppercase tracking-wider border border-white/20 text-white hover:border-white/50 transition">
+            Read Terms
           </a>
         </div>
-      </section>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 6: TERMS & CONDITIONS                  -->
-    <!-- ========================================== -->
-    <div id="view-terms" class="tab-view border-t border-white/10">
-      <section class="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
-        <div class="luxury-card rounded-3xl p-7 sm:p-10 border border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <span class="px-3 py-1 rounded-full silver-badge text-[10px] font-mono uppercase tracking-widest">
-              Legal &amp; Risk Disclosure
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-sora font-extrabold text-white mt-3">
-              Terms &amp; Conditions
-            </h2>
-            <p class="text-xs sm:text-sm text-gray-400 mt-1.5 max-w-xl leading-relaxed">
-              Discretionary on-chain execution, strict 30% stop-loss floor, non-guarantee of returns, and Discord ticket dispute resolution.
-            </p>
-          </div>
-          <button type="button" onclick="openModal('modal-terms')" class="flex-shrink-0 w-full md:w-auto px-7 py-3.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] transition">
-            Open Terms &amp; Conditions →
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 7: PAYMENTS & FAQ                      -->
-    <!-- ========================================== -->
-    <div id="view-faq" class="tab-view border-t border-white/10">
-      <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
-        
-        <!-- Payment Methods & Fee Policy -->
-        <div class="text-center mb-14">
-          <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Fee Transparency</span>
-          <h2 class="text-3xl sm:text-4xl font-sora font-bold text-white mt-2">Accepted Payment Methods</h2>
-          <p class="text-gray-400 text-sm max-w-xl mx-auto mt-2">We accept all major cryptocurrencies and fiat methods.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-          <!-- Crypto (0% Fee) -->
-          <div class="luxury-card rounded-2xl p-7 border-2 border-white/30">
-            <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <h3 class="font-sora font-bold text-lg text-white">Cryptocurrency</h3>
-              <span class="px-2.5 py-1 rounded-full bg-white text-black font-mono text-[10px] font-bold">0% FEES • PREFERRED</span>
-            </div>
-            <p class="text-xs text-gray-400 mt-3">Fastest verification and zero surcharge. Recommended for all allocations.</p>
-            <div class="space-y-3 mt-4 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Solana (SOL)</span>
-                <span class="text-gray-400">0% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Litecoin (LTC)</span>
-                <span class="text-gray-400">0% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">USDT (TRC20 / SPL)</span>
-                <span class="text-gray-400">0% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Bitcoin (BTC)</span>
-                <span class="text-gray-400">0% Processing</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Fiat (+10% Fee) -->
-          <div class="luxury-card rounded-2xl p-7 border border-white/15">
-            <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <h3 class="font-sora font-bold text-lg text-white">Cards & Fiat</h3>
-              <span class="px-2.5 py-1 rounded-full bg-white/10 text-gray-300 font-mono text-[10px] font-bold">+10% FEE APPLIED</span>
-            </div>
-            <p class="text-xs text-gray-400 mt-3">Available for non-crypto users. A 10% gateway conversion surcharge applies.</p>
-            <div class="space-y-3 mt-4 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">PayPal</span>
-                <span class="text-gray-400">+10% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Debit & Credit Cards</span>
-                <span class="text-gray-400">+10% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Apple Pay</span>
-                <span class="text-gray-400">+10% Processing</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex justify-between items-center">
-                <span class="text-white font-bold">Google Pay</span>
-                <span class="text-gray-400">+10% Processing</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ Section (Animated Accordion) -->
-        <div class="text-center mb-10">
-          <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Got Questions?</span>
-          <h3 class="text-3xl font-sora font-bold text-white mt-1">Frequently Asked Questions</h3>
-        </div>
-
-        <div class="space-y-3 max-w-3xl mx-auto">
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">Do you guarantee trading profit?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  No. We do NOT guarantee profit. Anyone promising guaranteed crypto returns is scamming. What we guarantee is disciplined execution, a strict stop-loss floor, and 100% live on-chain transparency.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">What happens if a trade experiences a loss?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  We always cut the trade at our maximum 30% stop-loss floor to protect capital. Unlike emotional retail traders who hold dumping tokens down to zero, our desk executes cold risk cuts so your portfolio survives.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">Can I choose when to cash out my profits?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  Yes. Whenever your allocation is in profit, you can instruct the desk to cash out immediately (receive 100% principal + 50% net profit share) or instruct us to continue trading to target higher runs.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">Who runs Mozzex Capital and why is your desk trusted?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  Mozzex Capital was co-founded by <strong>Claxy</strong> and <strong>Mozzari</strong>. Claxy is the Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline font-semibold">Zylgmart.com</a>, backed by a <strong>1,500+ member Discord community</strong> (<a href="https://discord.gg/zylgmart" target="_blank" class="text-white underline font-mono">discord.gg/zylgmart</a>), <strong>hundreds of satisfied customers</strong>, and an <strong>Excellent Trustpilot-verified rating</strong>. Claxy manages macro allocations (€150+), while Mozzari leads trench execution (€35–€100).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">How do I track my trades without complex account setups?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  When you open an allocation in a private Discord ticket, our desk executes hands-free on your behalf and shares live on-chain Solscan transaction signatures, token contracts, and entry/exit updates directly in your ticket with 100% auditable transparency.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item luxury-card rounded-2xl border border-white/10 overflow-hidden transition-colors hover:border-white/25">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer">
-              <span class="font-sora font-bold text-white text-sm">How do I get started right now?</span>
-              <svg class="faq-arrow w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed border-t border-white/[0.06] pt-3">
-                  Click any "Enter Discord" button, head over to <code class="text-white">#support-desk</code>, and click <strong>[ Deposit / Start Investment ]</strong> or <strong>[ Buy E-Books ]</strong> to open a private ticket with founders Claxy &amp; Mozzari.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-    </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- INBUILT MODAL: ABOUT MOZZEX CAPITAL -->
-  <div id="modal-about" onclick="if(event.target===this) closeModal('modal-about')" class="mozzex-modal fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="mozzex-modal-panel w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0D0D12] border border-white/20 p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">About Mozzex Capital</span>
-          <h3 class="text-xl font-sora font-extrabold text-white">Philosophy &amp; Track Record</h3>
-        </div>
-        <button type="button" onclick="closeModal('modal-about')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">✕</button>
-      </div>
-      <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
-        <p>
-          Over 95% of retail traders lose money in memecoins due to emotional panic selling, rug pulls, and bad entries. <strong>Mozzex Capital</strong> replaces guesswork with strict on-chain risk rules: a hard <strong>30% stop-loss floor</strong>, live verifiable execution, and a fair <strong>50/50 profit split</strong>.
-        </p>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">Claxy — Macro &amp; High-Cap Desk (€150+)</div>
-          <p class="text-gray-400">Founder &amp; CEO of <a href="https://zylgmart.com" target="_blank" class="text-white underline">Zylgmart.com</a> — backed by a 1,500+ member Discord community, hundreds of satisfied customers, and an Excellent Trustpilot-verified rating. Focuses on macro narratives and disciplined scaling.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">Mozzari — Trench Execution (€35–€100)</div>
-          <p class="text-gray-400">Trench warfare specialist focused on early-stage Solana momentum, forensic contract screening, and rapid small-account growth.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- INBUILT MODAL: TERMS & CONDITIONS -->
-  <div id="modal-terms" onclick="if(event.target===this) closeModal('modal-terms')" class="mozzex-modal fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="mozzex-modal-panel w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0D0D12] border border-white/20 p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">Legal Framework &amp; Risk Disclosure</span>
-          <h3 class="text-xl font-sora font-extrabold text-white">Terms of Service</h3>
-        </div>
-        <button type="button" onclick="closeModal('modal-terms')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">✕</button>
-      </div>
-      <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">1. Discretionary On-Chain Execution</div>
-          <p class="text-gray-400">By depositing into any package, you authorize Mozzex Capital (Claxy &amp; Mozzari) to execute spot &amp; DEX swaps on Solana (Raydium, Pump.fun, Meteora) on your behalf.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">2. Non-Guarantee of Trading Profits</div>
-          <p class="text-gray-400">Mozzex Capital makes NO guarantee of positive returns. Crypto and memecoin markets are volatile; past performance or simulator numbers do not guarantee future results.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">3. Capital Protection &amp; 30% Stop-Loss Floor</div>
-          <p class="text-gray-400">In adverse market conditions, our desk cuts losses at approximately 30% drawdown to preserve ~70% of your initial principal.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">4. Client Cashout Discretion</div>
-          <p class="text-gray-400">When an allocation is in profit, you choose when to cash out (100% principal + 50% net profit share disbursed to your payout wallet).</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">5. Limitation of Liability &amp; Dispute Resolution</div>
-          <p class="text-gray-400">Maximum liability shall not exceed your deposited principal. Any disputes must first be addressed inside <code class="text-white">#support-desk</code> with founders Claxy &amp; Mozzari.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <div class="font-sora font-bold text-white mb-1">6. Anti-Chargeback &amp; Digital Goods Policy</div>
-          <p class="text-gray-400">Blockchain transfers and delivered digital e-books/VIP passes are final and non-refundable. Fraudulent chargebacks result in a permanent ban.</p>
-        </div>
-      </div>
-      <div class="mt-6 text-right">
-        <button type="button" onclick="closeModal('modal-terms')" class="px-6 py-2.5 rounded-xl font-sora font-bold text-xs uppercase tracking-wider bg-white text-black hover:bg-slate-100 transition">
-          I Understand &amp; Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- Footer (Zero Emojis, Pure Platinum Typography) -->
-  <footer class="border-t border-white/10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-xs text-gray-500 relative z-10">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
-      <div class="flex items-center space-x-3">
-        <img src="/assets/server-logo.png?v=2" alt="Mozzex Logo" class="w-8 h-8 rounded-lg border border-white/20 object-cover">
-        <span class="font-sora font-bold text-white text-base">MOZZEX CAPITAL</span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-6 font-mono text-[11px] text-gray-400">
-        <button onclick="switchTab('invest')" class="hover:text-white transition">Invest</button>
-        <button onclick="scrollToWhyUs()" class="hover:text-white transition">Why Us</button>
-        <button onclick="switchTab('packages')" class="hover:text-white transition">Packages</button>
-        <button onclick="switchTab('books')" class="hover:text-white transition">Books</button>
-        <button onclick="switchTab('vip')" class="hover:text-white transition">VIP Pass</button>
-        <button onclick="switchTab('about')" class="hover:text-white transition">About</button>
-        <button onclick="switchTab('terms')" class="hover:text-white transition">Terms</button>
-        <button onclick="switchTab('faq')" class="hover:text-white transition">FAQ</button>
-        <a href="https://discord.gg/UMkYk8b25P" target="_blank" class="text-white hover:underline transition">Discord Server</a>
-      </div>
-    </div>
-
-    <p class="max-w-2xl text-gray-500 leading-relaxed">
-      Disclaimer: Cryptocurrency and on-chain trading involve market volatility. Managed allocations are executed with strict stop-losses and risk controls. Profits are variable and not guaranteed. Past performance does not guarantee future results.
-    </p>
-
-    <div class="mt-6 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-gray-600 font-mono text-[10px]">
-      <div>© 2026 Mozzex Capital. All rights reserved.</div>
-      <div class="mt-2 sm:mt-0">Institutional Trading Desk Architecture</div>
-    </div>
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-500 font-mono">
+    ©MOZZEX SERVICES • <a href="/shop/" class="text-gray-300 hover:text-white underline">SHOP</a> • <a href="/terms/" class="text-gray-300 hover:text-white underline">TERMS &amp; CONDITIONS</a>
   </footer>
 
-  <!-- Scripts: Navigation Engine, Mobile Burger, Calculator & Ambient Spotlight -->
   <script>
-    // 1. Unified Smooth Scroll Navigation & Live Underglow Scroll-Spy
-    const sectionMap = [
-      { id: 'invest', elId: 'view-invest', btnId: 'tab-btn-invest' },
-      { id: 'why-us', elId: 'why-us', btnId: 'tab-btn-why-us' },
-      { id: 'packages', elId: 'view-packages', btnId: 'tab-btn-packages' },
-      { id: 'books', elId: 'view-books', btnId: 'tab-btn-books' },
-      { id: 'vip', elId: 'view-vip', btnId: 'tab-btn-vip' },
-      { id: 'about', elId: 'view-about', btnId: 'tab-btn-about' },
-      { id: 'terms', elId: 'view-terms', btnId: 'tab-btn-terms' },
-      { id: 'faq', elId: 'view-faq', btnId: 'tab-btn-faq' }
-    ];
-
-    let isProgrammaticScroll = false;
-    let scrollReleaseTimer = null;
-
-    function setActiveNavButton(btnId) {
-      sectionMap.forEach(item => {
-        const btn = document.getElementById(item.btnId);
-        if (btn) btn.classList.remove('active');
-      });
-      const targetBtn = document.getElementById(btnId);
-      if (targetBtn) {
-        targetBtn.classList.add('active');
-        const glider = document.getElementById('nav-glider');
-        if (glider && targetBtn.offsetWidth > 0) {
-          glider.style.width = Math.max(20, targetBtn.offsetWidth - 20) + 'px';
-          glider.style.transform = 'translateX(' + (targetBtn.offsetLeft + 10) + 'px)';
-          glider.style.opacity = '1';
-        }
-      }
+    function toggleMobileMenu(open) {
+      document.getElementById('mobile-drawer').classList.toggle('open', open);
+      document.getElementById('mobile-backdrop').classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
     }
-
-    function scrollToSection(sectionId, opts = {}) {
-      const target = sectionMap.find(s => s.id === sectionId) || sectionMap[0];
-      setActiveNavButton(target.btnId);
-
-      if (!opts.skipHistory && history.pushState) {
-        history.pushState(null, null, '#' + target.id);
-      }
-
-      isProgrammaticScroll = true;
-      if (scrollReleaseTimer) clearTimeout(scrollReleaseTimer);
-
-      if (target.id === 'invest') {
-        window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
-      } else {
-        const el = document.getElementById(target.elId);
-        if (el) {
-          const headerOffset = 82;
-          const topPos = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({ top: Math.max(0, topPos), behavior: opts.instant ? 'auto' : 'smooth' });
-        }
-      }
-
-      scrollReleaseTimer = setTimeout(() => {
-        isProgrammaticScroll = false;
-        checkScrollReveals();
-      }, opts.instant ? 50 : 750);
-    }
-
-    function switchTab(tabId, opts = {}) {
-      scrollToSection(tabId, opts);
-    }
-
-    function scrollToWhyUs() {
-      scrollToSection('why-us');
-    }
-
-    // Mobile Right-Side Slide-Over Drawer Toggle
-    let isMobileMenuOpen = false;
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const backdrop = document.getElementById('mobile-backdrop');
-      const burgerIcon = document.getElementById('burger-icon');
-      const closeIcon = document.getElementById('close-icon');
-
-      isMobileMenuOpen = !isMobileMenuOpen;
-      if (isMobileMenuOpen) {
-        if (menu) menu.classList.add('open');
-        if (backdrop) backdrop.classList.add('open');
-        if (burgerIcon) burgerIcon.classList.add('hidden');
-        if (closeIcon) closeIcon.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      } else {
-        if (menu) menu.classList.remove('open');
-        if (backdrop) backdrop.classList.remove('open');
-        if (burgerIcon) burgerIcon.classList.remove('hidden');
-        if (closeIcon) closeIcon.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
-    }
-
-    function mobileNav(tabId) {
-      toggleMobileMenu();
-      scrollToSection(tabId);
-    }
-
-    // Setup scroll-reveal animations across all sections
-    function initScrollReveals() {
-      document.querySelectorAll('.tab-view section, .tab-view .luxury-card').forEach((el, idx) => {
-        el.classList.add('reveal-on-scroll');
-        el.style.transitionDelay = Math.min((idx % 4) * 45, 135) + 'ms';
-      });
-      checkScrollReveals();
-    }
-
-    function checkScrollReveals() {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
-          el.classList.add('is-visible');
-        }
-      });
-    }
-
-    function updateScrollState() {
-      // 1. Scroll progress bar
-      const scrollProgress = document.getElementById('scroll-progress');
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollProgress && docHeight > 0) {
-        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
-        scrollProgress.style.width = pct + '%';
-      }
-
-      // 2. Header elevation on scroll
-      const header = document.getElementById('main-header');
-      if (header) {
-        if (window.scrollY > 20) {
-          header.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.65)]', 'border-white/[0.14]');
-        } else {
-          header.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.65)]', 'border-white/[0.14]');
-        }
-      }
-
-      // 2b. Floating Back-to-Top Pill visibility
-      const btt = document.getElementById('back-to-top');
-      if (btt) {
-        if (window.scrollY > 520) btt.classList.add('visible');
-        else btt.classList.remove('visible');
-      }
-
-      // 3. Reveal cards/sections on scroll
-      checkScrollReveals();
-
-      // 4. Deterministic Live Underglow Scroll-Spy across all 8 sections
-      if (isProgrammaticScroll) return;
-
-      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
-      if (atBottom) {
-        setActiveNavButton('tab-btn-faq');
-        return;
-      }
-
-      const scrollAnchor = window.scrollY + 180;
-      let activeItem = sectionMap[0];
-
-      for (let i = 0; i < sectionMap.length; i++) {
-        const el = document.getElementById(sectionMap[i].elId);
-        if (!el) continue;
-        const elTop = el.getBoundingClientRect().top + window.scrollY;
-        if (elTop <= scrollAnchor) {
-          activeItem = sectionMap[i];
-        }
-      }
-
-      setActiveNavButton(activeItem.btnId);
-    }
-
-    function initNav(isInitial = false) {
-      const hash = (location.hash || '').replace('#', '');
-      if (hash && hash !== 'invest') {
-        scrollToSection(hash, { skipHistory: true, instant: isInitial });
-      } else {
-        setActiveNavButton('tab-btn-invest');
-        if (!isInitial) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    }
-
-    initScrollReveals();
-    initNav(true);
-    window.addEventListener('hashchange', () => initNav(false));
-
-    let scrollTicking = false;
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(() => {
-          updateScrollState();
-          scrollTicking = false;
-        });
-      }
-    }, { passive: true });
-    window.addEventListener('resize', updateScrollState, { passive: true });
-
-    // 2. Interactive Variable Profit Calculator
-    const slider = document.getElementById('depositSlider');
-    const sliderValueText = document.getElementById('sliderValueText');
-    const estTotalProfit = document.getElementById('estTotalProfit');
-    const estMozzexShare = document.getElementById('estMozzexShare');
-    const estClientNetProfit = document.getElementById('estClientNetProfit');
-    const estClientPayout = document.getElementById('estClientPayout');
-    const displayRatePercent = document.getElementById('displayRatePercent');
-
-    let currentProfitRate = 0.20; // Default 20%
-
-    function updatePresetHighlight(val) {
-      document.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-black', 'border-white', 'font-bold');
-        btn.classList.add('bg-white/5', 'text-gray-300', 'border-white/10');
-      });
-      const matchBtn = document.getElementById('preset-btn-' + val);
-      if (matchBtn) {
-        matchBtn.classList.remove('bg-white/5', 'text-gray-300', 'border-white/10');
-        matchBtn.classList.add('bg-white', 'text-black', 'border-white', 'font-bold');
-      }
-    }
-
-    function setSliderValue(val) {
-      if (!slider) return;
-      slider.value = val;
-      updatePresetHighlight(val);
-      updateCalculator();
-    }
-
-    function setProfitRate(rate) {
-      currentProfitRate = rate;
-      document.querySelectorAll('.rate-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-black', 'shadow-md', 'border-white');
-        btn.classList.add('bg-white/5', 'text-gray-300', 'border-white/10');
-      });
-      const activeBtn = document.getElementById('rate-btn-' + Math.round(rate * 100));
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-white/5', 'text-gray-300', 'border-white/10');
-        activeBtn.classList.add('bg-white', 'text-black', 'shadow-md', 'border-white');
-      }
-      updateCalculator();
-    }
-
-    function updateCalculator() {
-      if (!slider) return;
-      const principal = parseFloat(slider.value);
-      if (sliderValueText) sliderValueText.textContent = '€' + principal.toLocaleString() + ' EUR';
-      
-      const totalProfit = principal * currentProfitRate;
-      const clientProfitShare = totalProfit * 0.50;
-      const mozzexShare = totalProfit * 0.50;
-      const totalPayout = principal + clientProfitShare;
-
-      if (displayRatePercent) {
-        displayRatePercent.textContent = '+' + Math.round(currentProfitRate * 100) + '% Trade Milestone';
-      }
-      if (estTotalProfit) estTotalProfit.textContent = '+€' + totalProfit.toFixed(2);
-      if (estMozzexShare) estMozzexShare.textContent = '+$' + mozzexShare.toFixed(2);
-      if (estClientNetProfit) estClientNetProfit.textContent = '+€' + clientProfitShare.toFixed(2);
-      if (estClientPayout) estClientPayout.textContent = '€' + totalPayout.toFixed(2);
-
-      updatePresetHighlight(principal);
-    }
-
-    if (slider) {
-      slider.addEventListener('input', updateCalculator);
-      updateCalculator();
-    }
-
-    // 3. Ambient Silver Cursor Follower Canvas
-    const canvas = document.getElementById('spotlight-canvas');
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      let currentMouse = { x: mouse.x, y: mouse.y };
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-
-      function renderSpotlight() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        currentMouse.x += (mouse.x - currentMouse.x) * 0.08;
-        currentMouse.y += (mouse.y - currentMouse.y) * 0.08;
-
-        const gradient = ctx.createRadialGradient(
-          currentMouse.x, currentMouse.y, 0,
-          currentMouse.x, currentMouse.y, 500
-        );
-        gradient.addColorStop(0, 'rgba(192, 192, 192, 0.06)');
-        gradient.addColorStop(0.5, 'rgba(192, 192, 192, 0.015)');
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        requestAnimationFrame(renderSpotlight);
-      }
-      renderSpotlight();
-    }
-  
-    // 3. FAQ Accordion & Inbuilt Modals
-    function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      if (!item) return;
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    }
-
-    function openModal(id) {
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      if (!m) return;
-      m.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.mozzex-modal.open').forEach(m => closeModal(m.id));
-      }
-    });
   </script>
-
-  <!-- Floating Back-to-Top Pill -->
-  <button id="back-to-top" type="button" onclick="scrollToSection('invest')" aria-label="Back to top" class="back-to-top-btn fixed bottom-5 right-5 z-[75] w-11 h-11 rounded-full bg-[#111116]/90 backdrop-blur-xl border border-white/20 text-white hover:bg-white hover:text-black shadow-[0_8px_28px_rgba(0,0,0,0.6)] flex items-center justify-center">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7"></path></svg>
-  </button>
 </body>
 </html>
