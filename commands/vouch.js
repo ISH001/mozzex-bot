@@ -62,12 +62,12 @@ module.exports = {
 
     if (vouchChannel && vouchChannel.id !== interaction.channel.id) {
       try {
-        await vouchChannel.send({ content: `<@${OWNER_ID}>`, embeds: [embed] });
+        await vouchChannel.send({ embeds: [embed] });
       } catch (err) {
         console.error('Failed to forward vouch to #vouches channel:', err);
       }
     }
 
-    await interaction.reply({ content: `<@${OWNER_ID}>`, embeds: [embed] });
+    await interaction.reply({ embeds: [embed] });
   }
 };
