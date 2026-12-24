@@ -396,7 +396,7 @@ client.once('ready', async () => {
         .setThumbnail('attachment://mozzex-logo.png')
         .setDescription(
           `Completed an order with **Mozzex Services**? Leave a verified vouch right here using:\n` +
-          `\`/vouch seller:@Staff rating:5 comment:Fast delivery!\`\n` +
+          `\`/vouch rating:5 comment:Fast delivery!\`\n` +
           `-# Thank you for choosing Mozzex Services.`
         )
         .setFooter({ text: 'Mozzex Services  •  Verified Vouch Log', iconURL: 'attachment://mozzex-logo.png' })
