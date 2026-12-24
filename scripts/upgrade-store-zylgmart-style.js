@@ -19,7 +19,7 @@ const storeChannels = [
     emojiKey: 'TikTok',
     color: 0xFE2C55,
     title: 'TIKTOK GROWTH BOOSTS',
-    line3: 'Enjoy high-retention TikTok followers, likes & FYP views.',
+    line3: 'Instant TikTok Boosts',
     prices: [
       '**Followers:** `€2.99 / 1,000`',
       '**Likes:** `€2.99 / 1,000`',
@@ -32,7 +32,7 @@ const storeChannels = [
     emojiKey: 'Instagram',
     color: 0xE1306C,
     title: 'INSTAGRAM GROWTH BOOSTS',
-    line3: 'Enjoy high-retention Instagram followers, likes & Reels views.',
+    line3: 'Real-Looking IG Boosts',
     prices: [
       '**Followers:** `€3.99 / 1,000`',
       '**Likes:** `€2.99 / 1,000`',
@@ -45,7 +45,7 @@ const storeChannels = [
     emojiKey: 'TwitterX',
     color: 0xE4E4E7,
     title: 'TWITTER (X) GROWTH BOOSTS',
-    line3: 'Enjoy real-looking X followers, post likes & viral views.',
+    line3: 'Clean X Profile Growth',
     prices: [
       '**Followers:** `€4.99 / 1,000`',
       '**Likes:** `€3.99 / 1,000`',
@@ -58,7 +58,7 @@ const storeChannels = [
     emojiKey: 'YouTube',
     color: 0xFF0000,
     title: 'YOUTUBE GROWTH SERVICES',
-    line3: 'Enjoy UHQ YouTube subscribers, video views, Shorts & likes.',
+    line3: 'UHQ YouTube Growth',
     prices: [
       '**Subscribers:** `€4.99 / 1,000`',
       '**Views:** `€3.99 / 1,000`',
@@ -71,7 +71,7 @@ const storeChannels = [
     emojiKey: 'Telegram',
     color: 0x26A5E4,
     title: 'TELEGRAM GROWTH SERVICES',
-    line3: 'Enjoy fast Telegram channel members, post views & likes.',
+    line3: 'Fast Telegram Growth',
     prices: [
       '**Members:** `€4.99 / 1,000`',
       '**Views:** `€3.99 / 1,000`',
@@ -84,7 +84,7 @@ const storeChannels = [
     emojiKey: 'Twitch',
     color: 0x9146FF,
     title: 'TWITCH GROWTH SERVICES',
-    line3: 'Enjoy fast Twitch followers & stable live stream viewers.',
+    line3: 'Affiliate-Ready Twitch',
     prices: [
       '**Followers:** `€4.99 / 1,000`',
       '**Live Viewers:** `€3.99 / 100 (1 hr)`'
@@ -96,7 +96,7 @@ const storeChannels = [
     emojiKey: 'Facebook',
     color: 0x1877F2,
     title: 'FACEBOOK GROWTH SERVICES',
-    line3: 'Enjoy high-retention Facebook followers, likes, views & group members.',
+    line3: 'Clean Facebook Growth',
     prices: [
       '**Followers:** `€3.99 / 1,000`',
       '**Views:** `€2.99 / 1,000`',
@@ -110,7 +110,7 @@ const storeChannels = [
     emojiKey: 'Threads',
     color: 0xFFFFFF,
     title: 'THREADS GROWTH SERVICES',
-    line3: 'Enjoy high-retention Threads followers, likes & shares.',
+    line3: 'High-Retention Threads',
     prices: [
       '**Followers:** `€4.99 / 1,000`',
       '**Likes:** `€3.99 / 1,000`',
@@ -123,7 +123,7 @@ const storeChannels = [
     emojiKey: 'Snapchat',
     color: 0xFFFC00,
     title: 'SNAPCHAT GROWTH SERVICES',
-    line3: 'Enjoy fast Snapchat subs, Story/Spotlight views & likes.',
+    line3: 'Fast Snapchat Boosts',
     prices: [
       '**Subs / Followers:** `€4.99 / 1,000`',
       '**Views:** `€2.99 / 1,000`',
@@ -136,7 +136,7 @@ const storeChannels = [
     emojiKey: 'Reddit',
     color: 0xFF4500,
     title: 'REDDIT GROWTH SERVICES',
-    line3: 'Enjoy safe Reddit subreddit members, followers & post upvotes.',
+    line3: 'Safe Reddit Upvotes',
     prices: [
       '**Subreddit Members:** `€19.99 / 1,000`',
       '**Profile Followers:** `€19.99 / 1,000`',
@@ -149,7 +149,7 @@ const storeChannels = [
     emojiKey: 'LinkedIn',
     color: 0x0A66C2,
     title: 'LINKEDIN B2B GROWTH',
-    line3: 'Enjoy premium LinkedIn company/profile followers, likes & shares.',
+    line3: 'B2B LinkedIn Authority',
     prices: [
       '**Company Page Followers:** `€27.99 / 1,000`',
       '**Profile Followers:** `€27.99 / 1,000`',
@@ -164,7 +164,7 @@ const storeChannels = [
     emojiFallback: '🌐',
     color: 0xE4E4E7,
     title: 'WEBSITE TRAFFIC SERVICES',
-    line3: 'Enjoy real trackable worldwide, geo-targeted & SEO web visitors.',
+    line3: 'Trackable Web Visitors',
     prices: [
       '**Worldwide Traffic (Standard):** `€6.99 / 1,000`',
       '**Geo-Targeted Traffic (US / UK / EU):** `€8.99 / 1,000`',
@@ -177,7 +177,7 @@ const storeChannels = [
     emojiKey: 'Spotify',
     color: 0x1DB954,
     title: 'SPOTIFY GROWTH SERVICES',
-    line3: 'Enjoy safe Spotify plays, followers, saves & monthly listeners.',
+    line3: 'Safe Spotify Plays',
     prices: [
       '**Track / Album Plays (Worldwide):** `€8.99 / 1,000`',
       '**Artist Followers:** `€9.99 / 1,000`',
@@ -192,7 +192,7 @@ const storeChannels = [
     emojiKey: 'Discord',
     color: 0x5865F2,
     title: 'DISCORD AGED ACCOUNTS',
-    line3: 'Enjoy full-access aged Discord accounts (Email:Pass:Token).',
+    line3: 'Full-Access Aged Accounts',
     prices: [
       '**2024–2025 Aged Account:** `€3.99`',
       '**2022–2023 Aged Account:** `€5.99`',
@@ -209,7 +209,7 @@ const storeChannels = [
     emojiFallback: '📦',
     color: 0xE4E4E7,
     title: 'CREATOR & VIRAL BUNDLES',
-    line3: 'Enjoy discounted all-in-one follower, like & view bundles.',
+    line3: 'All-In-One Growth Packs',
     prices: [
       '**Viral Kickstart:** `€9.99` *(1K Followers + 1K Likes + 10K Views)*',
       '**Creator Growth:** `€24.99` *(5K Followers + 5K Likes + 50K Views)*',
