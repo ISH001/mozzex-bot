@@ -21,9 +21,9 @@ const storeChannels = [
     title: 'TIKTOK GROWTH BOOSTS',
     line3: 'Enjoy high-retention TikTok followers, likes & FYP views.',
     prices: [
-      '**1K Followers:** `€2.99`',
-      '**1K Likes:** `€2.99`',
-      '**1K Views:** `€2.49`'
+      '**Followers:** `€2.99 / 1,000`',
+      '**Likes:** `€2.99 / 1,000`',
+      '**Views:** `€2.49 / 1,000`'
     ]
   },
   {
@@ -34,9 +34,9 @@ const storeChannels = [
     title: 'INSTAGRAM GROWTH BOOSTS',
     line3: 'Enjoy high-retention Instagram followers, likes & Reels views.',
     prices: [
-      '**1K Followers:** `€3.99`',
-      '**1K Likes:** `€2.99`',
-      '**1K Views:** `€2.99`'
+      '**Followers:** `€3.99 / 1,000`',
+      '**Likes:** `€2.99 / 1,000`',
+      '**Views:** `€2.99 / 1,000`'
     ]
   },
   {
@@ -47,9 +47,9 @@ const storeChannels = [
     title: 'TWITTER (X) GROWTH BOOSTS',
     line3: 'Enjoy real-looking X followers, post likes & viral views.',
     prices: [
-      '**1K Followers:** `€4.99`',
-      '**1K Likes:** `€3.99`',
-      '**1K Views:** `€2.99`'
+      '**Followers:** `€4.99 / 1,000`',
+      '**Likes:** `€3.99 / 1,000`',
+      '**Views:** `€2.99 / 1,000`'
     ]
   },
   {
@@ -60,10 +60,9 @@ const storeChannels = [
     title: 'YOUTUBE GROWTH SERVICES',
     line3: 'Enjoy UHQ YouTube subscribers, video views, Shorts & likes.',
     prices: [
-      '**1K Subscribers (UHQ):** `€11.99`',
-      '**1K Video Views:** `€6.99`',
-      '**1K Shorts Views:** `€6.99`',
-      '**1K Likes:** `€6.99`'
+      '**Subscribers:** `€4.99 / 1,000`',
+      '**Views:** `€3.99 / 1,000`',
+      '**Likes:** `€2.99 / 1,000`'
     ]
   },
   {
@@ -72,11 +71,11 @@ const storeChannels = [
     emojiKey: 'Telegram',
     color: 0x26A5E4,
     title: 'TELEGRAM GROWTH SERVICES',
-    line3: 'Enjoy fast Telegram channel members, post views & reactions.',
+    line3: 'Enjoy fast Telegram channel members, post views & likes.',
     prices: [
-      '**1K Channel / Group Members:** `€7.99`',
-      '**1K Post Views:** `€5.99`',
-      '**1K Reactions (Mixed / Positive):** `€5.99`'
+      '**Members:** `€4.99 / 1,000`',
+      '**Views:** `€3.99 / 1,000`',
+      '**Likes / Reactions:** `€3.99 / 1,000`'
     ]
   },
   {
@@ -87,8 +86,8 @@ const storeChannels = [
     title: 'TWITCH GROWTH SERVICES',
     line3: 'Enjoy fast Twitch followers & stable live stream viewers.',
     prices: [
-      '**1K Followers:** `€4.99`',
-      '**Live Viewers (100 viewers / 1 hr):** `€4.99`'
+      '**Followers:** `€4.99 / 1,000`',
+      '**Live Viewers:** `€3.99 / 100 (1 hr)`'
     ]
   },
   {
@@ -99,10 +98,10 @@ const storeChannels = [
     title: 'FACEBOOK GROWTH SERVICES',
     line3: 'Enjoy high-retention Facebook followers, likes, views & group members.',
     prices: [
-      '**1K Profile Followers:** `€7.99`',
-      '**1K Post / Photo Likes:** `€3.99`',
-      '**1K Video / Reel Views:** `€3.99`',
-      '**1K Group Members:** `€9.99`'
+      '**Followers:** `€3.99 / 1,000`',
+      '**Views:** `€2.99 / 1,000`',
+      '**Likes:** `€2.99 / 1,000`',
+      '**Members:** `€3.99 / 1,000`'
     ]
   },
   {
@@ -111,11 +110,11 @@ const storeChannels = [
     emojiKey: 'Threads',
     color: 0xFFFFFF,
     title: 'THREADS GROWTH SERVICES',
-    line3: 'Enjoy high-retention Threads followers, likes & reposts.',
+    line3: 'Enjoy high-retention Threads followers, likes & shares.',
     prices: [
-      '**1K Followers:** `€11.99`',
-      '**1K Likes:** `€5.99`',
-      '**1K Reposts / Reshares:** `€6.99`'
+      '**Followers:** `€4.99 / 1,000`',
+      '**Likes:** `€3.99 / 1,000`',
+      '**Shares / Reposts:** `€3.99 / 1,000`'
     ]
   },
   {
@@ -124,11 +123,11 @@ const storeChannels = [
     emojiKey: 'Snapchat',
     color: 0xFFFC00,
     title: 'SNAPCHAT GROWTH SERVICES',
-    line3: 'Enjoy fast Snapchat followers, Story/Spotlight views & likes.',
+    line3: 'Enjoy fast Snapchat subs, Story/Spotlight views & likes.',
     prices: [
-      '**1K Followers / Subscribers:** `€12.99`',
-      '**1K Story / Spotlight Views:** `€3.99`',
-      '**1K Spotlight Likes:** `€3.99`'
+      '**Subs / Followers:** `€4.99 / 1,000`',
+      '**Views:** `€2.99 / 1,000`',
+      '**Likes:** `€2.99 / 1,000`'
     ]
   },
   {
@@ -139,9 +138,9 @@ const storeChannels = [
     title: 'REDDIT GROWTH SERVICES',
     line3: 'Enjoy safe Reddit subreddit members, followers & post upvotes.',
     prices: [
-      '**1K Subreddit Members:** `€19.99`',
-      '**1K Profile Followers:** `€19.99`',
-      '**100 Post / Comment Upvotes:** `€7.99`'
+      '**Subreddit Members:** `€19.99 / 1,000`',
+      '**Profile Followers:** `€19.99 / 1,000`',
+      '**Post / Comment Upvotes:** `€7.99 / 100`'
     ]
   },
   {
@@ -152,10 +151,10 @@ const storeChannels = [
     title: 'LINKEDIN B2B GROWTH',
     line3: 'Enjoy premium LinkedIn company/profile followers, likes & shares.',
     prices: [
-      '**1K Company Page Followers:** `€27.99`',
-      '**1K Profile Followers:** `€27.99`',
-      '**1K Post Likes / Reactions:** `€17.99`',
-      '**1K Post Shares / Reposts:** `€17.99`'
+      '**Company Page Followers:** `€27.99 / 1,000`',
+      '**Profile Followers:** `€27.99 / 1,000`',
+      '**Post Likes / Reactions:** `€17.99 / 1,000`',
+      '**Post Shares / Reposts:** `€17.99 / 1,000`'
     ]
   },
   {
@@ -167,9 +166,9 @@ const storeChannels = [
     title: 'WEBSITE TRAFFIC SERVICES',
     line3: 'Enjoy real trackable worldwide, geo-targeted & SEO web visitors.',
     prices: [
-      '**1K Worldwide Traffic (Standard):** `€6.99`',
-      '**1K Geo-Targeted Traffic (US / UK / EU):** `€8.99`',
-      '**1K Search Engine Traffic (SEO Keyword):** `€11.99`'
+      '**Worldwide Traffic (Standard):** `€6.99 / 1,000`',
+      '**Geo-Targeted Traffic (US / UK / EU):** `€8.99 / 1,000`',
+      '**Search Engine Traffic (SEO Keyword):** `€11.99 / 1,000`'
     ]
   },
   {
@@ -180,11 +179,11 @@ const storeChannels = [
     title: 'SPOTIFY GROWTH SERVICES',
     line3: 'Enjoy safe Spotify plays, followers, saves & monthly listeners.',
     prices: [
-      '**1K Track / Album Plays (Worldwide):** `€8.99`',
-      '**1K Artist Followers:** `€9.99`',
-      '**1K Playlist Followers:** `€8.99`',
-      '**1K Track Saves:** `€8.99`',
-      '**1K Monthly Listeners:** `€12.99`'
+      '**Track / Album Plays (Worldwide):** `€8.99 / 1,000`',
+      '**Artist Followers:** `€9.99 / 1,000`',
+      '**Playlist Followers:** `€8.99 / 1,000`',
+      '**Track Saves:** `€8.99 / 1,000`',
+      '**Monthly Listeners:** `€12.99 / 1,000`'
     ]
   },
   {
