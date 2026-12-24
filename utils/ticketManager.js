@@ -102,26 +102,21 @@ async function handleTicketCreate(interaction, type = 'general') {
 
     const ticketData = db.createTicket(ticketChannel.id, user.id, type);
 
-    const typeTitle = type === 'vip' ? '👑 Mozzex Lifetime VIP Onboarding ($50 USD)'
+    const typeTitle = type === 'purchase' ? '🛒 Purchase Ticket'
+      : type === 'vip' ? '👑 Mozzex Lifetime VIP Onboarding ($50 USD)'
       : type === 'books' ? '📚 Mozzex E-Books & Knowledge Vault Order'
       : type === 'investment' ? '💰 Mozzex Capital Investment Ticket'
-      : type === 'tiktok' ? '📱 Mozzex Services — TikTok Boost Order'
-      : type === 'instagram' ? '📸 Mozzex Services — Instagram Boost Order'
-      : type === 'twitter' ? '𝕏 Mozzex Services — Twitter (X) Boost Order'
-      : type === 'bundle' ? '📦 Mozzex Services — Creator Bundle / Custom Order'
       : type === 'mentorship' ? '💎 Mentorship & Capital Application'
       : type === 'client' ? '💼 Client Capital Priority Ticket'
-      : '🎫 Support Ticket';
+      : '📩 Support Ticket';
 
-    let instructions = `Welcome <@${user.id}>! A member of the **Mozzex Team** will be with you shortly.\n\n`;
-    if (type === 'tiktok' || type === 'instagram' || type === 'twitter' || type === 'bundle') {
-      const platformLabel = type === 'tiktok' ? 'TikTok' : type === 'instagram' ? 'Instagram' : type === 'twitter' ? 'Twitter (X)' : 'Creator Bundle / Custom';
-      instructions += `**🛒 ${platformLabel} Growth Order:**\n\n` +
-        `• **Service Needed:** (Followers / Likes / Views / Bundle)\n` +
-        `• **Quantity / Package:** (e.g. 1,000 Followers, 5,000 Likes, 10,000 Views)\n` +
-        `• **Target Link / @Username:** *(Make sure your account/post is Public — **we NEVER ask for your password**)*\n` +
-        `• **Payment Method:** **Crypto (SOL, LTC, USDT, BTC - 0% Fee)** or **PayPal / Card (+10% Fee)**\n\n` +
-        `*Staff will verify your link, send your payment details, and launch delivery immediately.*`;
+    let instructions = `Welcome <@${user.id}>! Staff will be with you shortly.\n\n`;
+    if (type === 'purchase') {
+      instructions += `Please reply with:\n` +
+        `• **What you want to purchase** *(account / service / quantity)*\n` +
+        `• **Preferred payment method**`;
+    } else if (type === 'support') {
+      instructions += `Please describe what you need help with below.`;
     } else if (type === 'vip') {
       instructions += `**👑 You have requested the Lifetime VIP Membership ($50 USD):**\n\n` +
         `• **What You Get:** Lifetime VIP Role, all 3 Mozzex Knowledge Books, curated trading tools configuration, step-by-step 1-on-1 tool setup, and VIP alpha calls.\n` +

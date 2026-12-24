@@ -20,17 +20,11 @@ module.exports = {
       if (customId === 'open_invest_ticket') {
         return handleTicketCreate(interaction, 'investment');
       }
-      if (customId === 'order_tiktok_ticket') {
-        return handleTicketCreate(interaction, 'tiktok');
+      if (customId === 'purchase_ticket') {
+        return handleTicketCreate(interaction, 'purchase');
       }
-      if (customId === 'order_instagram_ticket') {
-        return handleTicketCreate(interaction, 'instagram');
-      }
-      if (customId === 'order_twitter_ticket') {
-        return handleTicketCreate(interaction, 'twitter');
-      }
-      if (customId === 'order_bundle_ticket') {
-        return handleTicketCreate(interaction, 'bundle');
+      if (customId === 'order_tiktok_ticket' || customId === 'order_instagram_ticket' || customId === 'order_twitter_ticket' || customId === 'order_bundle_ticket') {
+        return handleTicketCreate(interaction, 'purchase');
       }
       if (customId === 'open_support_ticket') {
         return handleTicketCreate(interaction, 'support');

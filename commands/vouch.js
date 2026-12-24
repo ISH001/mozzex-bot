@@ -5,10 +5,10 @@ const config = require('../config');
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('vouch')
-    .setDescription('Submit a verified vouch and review for a trader or service')
+    .setDescription('Leave a verified vouch for a purchase or service')
     .addUserOption(opt =>
-      opt.setName('trader')
-        .setDescription('Trader or mentor you are reviewing')
+      opt.setName('seller')
+        .setDescription('Staff / seller who handled your order')
         .setRequired(true)
     )
     .addIntegerOption(opt =>
@@ -20,17 +20,17 @@ module.exports = {
     )
     .addStringOption(opt =>
       opt.setName('comment')
-        .setDescription('Detailed review / experience')
+        .setDescription('What you bought & how your experience was')
         .setRequired(true)
     )
     .addAttachmentOption(opt =>
       opt.setName('proof')
-        .setDescription('Screenshot proof of trade / profit / mentorship')
+        .setDescription('Screenshot proof of order / delivery')
         .setRequired(false)
     ),
 
   async execute(interaction) {
-    const targetUser = interaction.options.getUser('trader');
+    const targetUser = interaction.options.getUser('seller');
     const rating = interaction.options.getInteger('rating');
     const comment = interaction.options.getString('comment');
     const proof = interaction.options.getAttachment('proof');
@@ -48,15 +48,15 @@ module.exports = {
     const stars = '⭐'.repeat(rating) + '☆'.repeat(5 - rating);
 
     const embed = new EmbedBuilder()
-      .setColor(config.colors.primary)
-      .setTitle(`⭐ NEW VERIFIED VOUCH (ID: #${vouch.id})`)
+      .setColor(0xE4E4E7)
+      .setTitle(`⭐ VERIFIED VOUCH #${vouch.id}`)
       .setDescription(
-        `**Trader Reviewed:** <@${targetUser.id}>\n` +
-        `**Voucher:** <@${interaction.user.id}>\n` +
+        `**Seller:** <@${targetUser.id}>\n` +
+        `**Customer:** <@${interaction.user.id}>\n` +
         `**Rating:** \`${stars}\` (${rating}/5)\n\n` +
         `**Review:**\n"${comment}"`
       )
-      .setFooter({ text: 'Mozzex Reputation System' })
+      .setFooter({ text: 'Mozzex Services • Verified Vouch' })
       .setTimestamp();
 
     if (proofUrl) {

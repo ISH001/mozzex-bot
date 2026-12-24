@@ -396,40 +396,33 @@ client.once('ready', async () => {
         .setThumbnail('attachment://mozzex-logo.png')
         .setDescription(
           `Completed an order with **Mozzex Services**? Leave a verified vouch right here using:\n` +
-          `\`/vouch trader:@Founder rating:5/5 comment:Fast 5k TikTok followers!\`\n` +
-          `-# Thank you for trusting Mozzex Services.`
+          `\`/vouch seller:@Staff rating:5 comment:Fast delivery!\`\n` +
+          `-# Thank you for choosing Mozzex Services.`
         )
-        .setFooter({ text: 'Mozzex Services  •  Verified Delivery Log', iconURL: 'attachment://mozzex-logo.png' })
+        .setFooter({ text: 'Mozzex Services  •  Verified Vouch Log', iconURL: 'attachment://mozzex-logo.png' })
     ],
     files: [createLogo()]
   });
 
-  // #🎫・order-ticket (5 Interactive Buttons)
+  // #🎫・order-ticket (Simple Purchase & Support Buttons)
   await wipeChannel(chTicketPanel);
   await chTicketPanel.send({
     embeds: [
       new EmbedBuilder()
         .setColor(0xE4E4E7)
-        .setAuthor({ name: 'MOZZEX SERVICES  •  ORDER & SUPPORT DESK', iconURL: 'attachment://mozzex-logo.png' })
-        .setTitle('🎫 OPEN AN ORDER OR SUPPORT TICKET')
+        .setAuthor({ name: 'MOZZEX SERVICES  •  TICKETS', iconURL: 'attachment://mozzex-logo.png' })
+        .setTitle('🎫 SUPPORT & PURCHASE DESK')
         .setThumbnail('attachment://mozzex-logo.png')
         .setDescription(
-          `Select a platform below to open a private order ticket. Staff will verify your link and launch delivery within minutes.\n` +
-          `-# Crypto (0% Fee): SOL, LTC, USDT, BTC  •  PayPal / Card (+10%)`
+          `Click a button below to open a private ticket with our team.\n\n` +
+          `• **🛒 Purchase** — Buy accounts, boosts, or bundles\n` +
+          `• **📩 Support** — General questions or help`
         )
-        .addFields(
-          { name: '📱 TikTok Boosts', value: 'Followers • Likes • Views', inline: true },
-          { name: '📸 Instagram Boosts', value: 'Followers • Likes • Reels Views', inline: true },
-          { name: '𝕏 Twitter (X) Boosts', value: 'Followers • Likes • Views', inline: true }
-        )
-        .setFooter({ text: 'Mozzex Services  •  mozzex.zylgmart.com/services', iconURL: 'attachment://mozzex-logo.png' })
+        .setFooter({ text: 'Mozzex Services  •  Private Ticket System', iconURL: 'attachment://mozzex-logo.png' })
     ],
     components: [
       new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('order_tiktok_ticket').setLabel('📱 TikTok Order').setStyle(ButtonStyle.Success),
-        new ButtonBuilder().setCustomId('order_instagram_ticket').setLabel('📸 Instagram Order').setStyle(ButtonStyle.Primary),
-        new ButtonBuilder().setCustomId('order_twitter_ticket').setLabel('𝕏 Twitter Order').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('order_bundle_ticket').setLabel('📦 Bundle / Custom').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('purchase_ticket').setLabel('🛒 Purchase').setStyle(ButtonStyle.Success),
         new ButtonBuilder().setCustomId('open_support_ticket').setLabel('📩 Support').setStyle(ButtonStyle.Secondary)
       )
     ],
