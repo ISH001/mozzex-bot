@@ -49,25 +49,18 @@ module.exports = {
 
     const isServices = guild.id === '1580523400374255616' || guild.name.toLowerCase().includes('services');
 
-    const embed = isServices
-      ? new EmbedBuilder()
-          .setColor(0xE4E4E7)
-          .setTitle(`⚡ WELCOME TO MOZZEX SERVICES, ${member.user.username.toUpperCase()}!`)
-          .setDescription(
-            `> **Welcome to Mozzex Services** — fast, high-retention social growth for **TikTok, Instagram & Twitter (X)**.\n` +
-            `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
-            `• **Member:** <@${member.id}>\n` +
-            `• **Source:** ${inviterText}\n` +
-            `• **Member Count:** **#${guild.memberCount}**\n\n` +
-            `🛒 **How To Order:**\n` +
-            `1. Read our terms in <#${guild.channels.cache.find(c => c.name.includes('rules'))?.id || 'rules'}>\n` +
-            `2. Browse boosts in <#${guild.channels.cache.find(c => c.name.includes('tiktok'))?.id || 'store'}>, <#${guild.channels.cache.find(c => c.name.includes('instagram'))?.id || 'store'}> & <#${guild.channels.cache.find(c => c.name.includes('twitter'))?.id || 'store'}>\n` +
-            `3. Open an instant order ticket in <#${guild.channels.cache.find(c => c.name.includes('order-ticket'))?.id || 'tickets'}>!`
-          )
-          .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
-          .setFooter({ text: 'Mozzex Services • TikTok • Instagram • Twitter (X)', iconURL: guild.iconURL() || member.user.displayAvatarURL() })
-          .setTimestamp()
-      : new EmbedBuilder()
+    if (isServices) {
+      try {
+        await welcomeChannel.send({
+          content: `👋 <@${member.id}> joined the server — Members: **${guild.memberCount}**`
+        });
+      } catch (err) {
+        console.error('[Welcome] Could not send join log:', err);
+      }
+      return;
+    }
+
+    const embed = new EmbedBuilder()
           .setColor(0xE4E4E7)
           .setTitle(`⚡ WELCOME TO MOZZEX CAPITAL, ${member.user.username.toUpperCase()}!`)
           .setDescription(
