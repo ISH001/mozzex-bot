@@ -42,19 +42,29 @@ module.exports = {
       });
     }
 
+    if (targetUser.bot) {
+      return interaction.reply({
+        content: '❌ You cannot vouch for a bot! Please select a staff member.',
+        ephemeral: true
+      });
+    }
+
     const proofUrl = proof ? proof.url : null;
     const vouch = db.addVouch(targetUser.id, interaction.user.id, rating, comment, proofUrl);
 
     const stars = '⭐'.repeat(rating) + '☆'.repeat(5 - rating);
+    const customerPfp = interaction.user.displayAvatarURL({ dynamic: true, size: 256 });
 
     const embed = new EmbedBuilder()
       .setColor(0xE4E4E7)
+      .setAuthor({ name: `${interaction.user.username} • Verified Customer`, iconURL: customerPfp })
       .setTitle(`⭐ VERIFIED VOUCH #${vouch.id}`)
+      .setThumbnail(customerPfp)
       .setDescription(
         `**Seller:** <@${targetUser.id}>\n` +
         `**Customer:** <@${interaction.user.id}>\n` +
         `**Rating:** \`${stars}\` (${rating}/5)\n\n` +
-        `**Review:**\n"${comment}"`
+        `**Review:**\n> "${comment}"`
       )
       .setFooter({ text: 'Mozzex Services • Verified Vouch' })
       .setTimestamp();
@@ -76,9 +86,6 @@ module.exports = {
       }
     }
 
-    await interaction.reply({
-      content: `✅ Successfully recorded vouch for <@${targetUser.id}>!`,
-      embeds: [embed]
-    });
+    await interaction.reply({ embeds: [embed] });
   }
 };
