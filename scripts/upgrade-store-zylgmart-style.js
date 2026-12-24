@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { Client, GatewayIntentBits, EmbedBuilder, AttachmentBuilder } = require('discord.js');
+const { Client, GatewayIntentBits, PermissionFlagsBits, EmbedBuilder, AttachmentBuilder } = require('discord.js');
 const config = require('../config');
 
 const GUILD_ID = '1580523400374255616';
@@ -19,16 +19,11 @@ const storeChannels = [
     emojiKey: 'TikTok',
     color: 0xFE2C55,
     title: 'TIKTOK GROWTH BOOSTS',
-    bullets: [
-      'High-Retention & FYP Ready ✅',
-      '30-Day Refill Protection ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy high-retention TikTok followers, likes & FYP views.',
     prices: [
-      '**1K Followers:** `€4.99` *(Per 1K)*',
-      '**1K Likes:** `€2.49` *(Per 1K)*',
-      '**10K Views:** `€1.99` *(Per 10K)*'
+      '**1K Followers:** `€2.99`',
+      '**1K Likes:** `€2.99`',
+      '**1K Views:** `€2.49`'
     ]
   },
   {
@@ -37,16 +32,11 @@ const storeChannels = [
     emojiKey: 'Instagram',
     color: 0xE1306C,
     title: 'INSTAGRAM GROWTH BOOSTS',
-    bullets: [
-      'Clean Social Proof & Fast Start ✅',
-      '30-Day Refill Protection ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy high-retention Instagram followers, likes & Reels views.',
     prices: [
-      '**1K Followers:** `€3.99` *(Per 1K)*',
-      '**1K Likes:** `€1.99` *(Per 1K)*',
-      '**10K Reels / Views:** `€2.49` *(Per 10K)*'
+      '**1K Followers:** `€3.99`',
+      '**1K Likes:** `€2.99`',
+      '**1K Views:** `€2.99`'
     ]
   },
   {
@@ -55,16 +45,11 @@ const storeChannels = [
     emojiKey: 'TwitterX',
     color: 0xE4E4E7,
     title: 'TWITTER (X) GROWTH BOOSTS',
-    bullets: [
-      'Web3, Brand & Creator Ready ✅',
-      'High-Retention Delivery ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy real-looking X followers, post likes & viral views.',
     prices: [
-      '**1K Followers:** `€6.99` *(Per 1K)*',
-      '**1K Post Likes:** `€3.49` *(Per 1K)*',
-      '**10K Views:** `€2.49` *(Per 10K)*'
+      '**1K Followers:** `€4.99`',
+      '**1K Likes:** `€3.99`',
+      '**1K Views:** `€2.99`'
     ]
   },
   {
@@ -73,12 +58,7 @@ const storeChannels = [
     emojiKey: 'YouTube',
     color: 0xFF0000,
     title: 'YOUTUBE GROWTH SERVICES',
-    bullets: [
-      'Algorithm & Shorts Friendly ✅',
-      'UHQ Retention Guaranteed ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy UHQ YouTube subscribers, video views, Shorts & likes.',
     prices: [
       '**1K Subscribers (UHQ):** `€11.99`',
       '**1K Video Views:** `€6.99`',
@@ -92,12 +72,7 @@ const storeChannels = [
     emojiKey: 'Telegram',
     color: 0x26A5E4,
     title: 'TELEGRAM GROWTH SERVICES',
-    bullets: [
-      'Channels & Groups Supported ✅',
-      'Instant / Fast Delivery ✅',
-      'Zero Admin Access Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy fast Telegram channel members, post views & reactions.',
     prices: [
       '**1K Channel / Group Members:** `€7.99`',
       '**1K Post Views:** `€5.99`',
@@ -110,12 +85,7 @@ const storeChannels = [
     emojiKey: 'Twitch',
     color: 0x9146FF,
     title: 'TWITCH GROWTH SERVICES',
-    bullets: [
-      'Affiliate & Partner Goal Ready ✅',
-      'Stable Stream Presence ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy fast Twitch followers & stable live stream viewers.',
     prices: [
       '**1K Followers:** `€4.99`',
       '**Live Viewers (100 viewers / 1 hr):** `€4.99`'
@@ -127,12 +97,7 @@ const storeChannels = [
     emojiKey: 'Facebook',
     color: 0x1877F2,
     title: 'FACEBOOK GROWTH SERVICES',
-    bullets: [
-      'Pages, Profiles & Reels ✅',
-      'High-Retention Delivery ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy high-retention Facebook followers, likes, views & group members.',
     prices: [
       '**1K Profile Followers:** `€7.99`',
       '**1K Post / Photo Likes:** `€3.99`',
@@ -146,12 +111,7 @@ const storeChannels = [
     emojiKey: 'Threads',
     color: 0xFFFFFF,
     title: 'THREADS GROWTH SERVICES',
-    bullets: [
-      'Early Traction & Reach ✅',
-      'High-Retention Accounts ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy high-retention Threads followers, likes & reposts.',
     prices: [
       '**1K Followers:** `€11.99`',
       '**1K Likes:** `€5.99`',
@@ -164,12 +124,7 @@ const storeChannels = [
     emojiKey: 'Snapchat',
     color: 0xFFFC00,
     title: 'SNAPCHAT GROWTH SERVICES',
-    bullets: [
-      'Public Profile & Spotlight ✅',
-      'Fast Delivery Guaranteed ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy fast Snapchat followers, Story/Spotlight views & likes.',
     prices: [
       '**1K Followers / Subscribers:** `€12.99`',
       '**1K Story / Spotlight Views:** `€3.99`',
@@ -182,12 +137,7 @@ const storeChannels = [
     emojiKey: 'Reddit',
     color: 0xFF4500,
     title: 'REDDIT GROWTH SERVICES',
-    bullets: [
-      'Anti-Bot Filter Safe ✅',
-      'High-Retention Upvotes & Members ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy safe Reddit subreddit members, followers & post upvotes.',
     prices: [
       '**1K Subreddit Members:** `€19.99`',
       '**1K Profile Followers:** `€19.99`',
@@ -200,12 +150,7 @@ const storeChannels = [
     emojiKey: 'LinkedIn',
     color: 0x0A66C2,
     title: 'LINKEDIN B2B GROWTH',
-    bullets: [
-      'Company & Personal Authority ✅',
-      'High-Retention Profiles ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy premium LinkedIn company/profile followers, likes & shares.',
     prices: [
       '**1K Company Page Followers:** `€27.99`',
       '**1K Profile Followers:** `€27.99`',
@@ -220,12 +165,7 @@ const storeChannels = [
     emojiFallback: '🌐',
     color: 0xE4E4E7,
     title: 'WEBSITE TRAFFIC SERVICES',
-    bullets: [
-      'Stores, Blogs & Landing Pages ✅',
-      'Worldwide & Geo-Targeted ✅',
-      'Analytics Trackable ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy real trackable worldwide, geo-targeted & SEO web visitors.',
     prices: [
       '**1K Worldwide Traffic (Standard):** `€6.99`',
       '**1K Geo-Targeted Traffic (US / UK / EU):** `€8.99`',
@@ -238,12 +178,7 @@ const storeChannels = [
     emojiKey: 'Spotify',
     color: 0x1DB954,
     title: 'SPOTIFY GROWTH SERVICES',
-    bullets: [
-      'Tracks, Albums & Artist Profiles ✅',
-      'Safe Organic Pacing ✅',
-      'Zero Password Required ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy safe Spotify plays, followers, saves & monthly listeners.',
     prices: [
       '**1K Track / Album Plays (Worldwide):** `€8.99`',
       '**1K Artist Followers:** `€9.99`',
@@ -258,12 +193,7 @@ const storeChannels = [
     emojiKey: 'Discord',
     color: 0x5865F2,
     title: 'DISCORD AGED ACCOUNTS',
-    bullets: [
-      'Full Access (Email:Pass:Token) ✅',
-      'Instant Delivery Inside Ticket ✅',
-      'Bulk Orders (10+) Get 15% OFF ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy full-access aged Discord accounts (Email:Pass:Token).',
     prices: [
       '**2024–2025 Aged Account:** `€3.99`',
       '**2022–2023 Aged Account:** `€5.99`',
@@ -280,12 +210,7 @@ const storeChannels = [
     emojiFallback: '📦',
     color: 0xE4E4E7,
     title: 'CREATOR & VIRAL BUNDLES',
-    bullets: [
-      'Save Up To 30% vs Individual ✅',
-      'Mix Across TikTok, IG & X ✅',
-      'Priority Delivery Included ✅',
-      'Accepting Crypto (0% Fee), PayPal & Card'
-    ],
+    line3: 'Enjoy discounted all-in-one follower, like & view bundles.',
     prices: [
       '**Viral Kickstart:** `€9.99` *(1K Followers + 1K Likes + 10K Views)*',
       '**Creator Growth:** `€24.99` *(5K Followers + 5K Likes + 50K Views)*',
@@ -299,49 +224,50 @@ client.once('ready', async () => {
   const guild = client.guilds.cache.get(GUILD_ID);
   if (!guild) process.exit(1);
 
+  // Ensure @everyone has UseExternalEmojis so webhooks always render custom emojis cleanly
+  try {
+    const everyone = guild.roles.everyone;
+    if (!everyone.permissions.has(PermissionFlagsBits.UseExternalEmojis)) {
+      await everyone.setPermissions(everyone.permissions.add(PermissionFlagsBits.UseExternalEmojis));
+    }
+  } catch (e) {}
+
   await guild.emojis.fetch();
-  // Refresh all 13 emojis with borderless transparent PNGs
-  const brandKeys = ['TikTok','Instagram','TwitterX','YouTube','Telegram','Twitch','Facebook','Threads','Snapchat','Reddit','LinkedIn','Spotify','Discord'];
-  for (const key of brandKeys) {
-    const oldEmoji = guild.emojis.cache.find(e => e.name === key);
-    if (oldEmoji) await oldEmoji.delete('Refresh transparent icon').catch(() => {});
+  const emojiMap = {};
+  const allIconKeys = [
+    'TikTok', 'Instagram', 'TwitterX', 'YouTube', 'Telegram', 'Twitch',
+    'Facebook', 'Threads', 'Snapchat', 'Reddit', 'LinkedIn', 'Spotify',
+    'Discord', 'CheckBlack', 'LTC', 'PayPal'
+  ];
+
+  for (const key of allIconKeys) {
+    let existing = guild.emojis.cache.find(e => e.name === key);
     const filePath = path.join(ICONS_DIR, `${key}.png`);
-    if (fs.existsSync(filePath)) {
-      await guild.emojis.create({ attachment: filePath, name: key }).catch(() => {});
+    if (!existing && fs.existsSync(filePath)) {
+      try {
+        existing = await guild.emojis.create({ attachment: filePath, name: key });
+        console.log(`✅ Created emoji :${key}: -> <:${existing.name}:${existing.id}>`);
+      } catch (e) {
+        console.warn(`⚠️ Failed emoji ${key}:`, e.message);
+      }
+    }
+    if (existing) {
+      emojiMap[key] = `<:${existing.name}:${existing.id}>`;
     }
   }
-  await guild.emojis.fetch();
 
-  // Refresh top 5 stickers with borderless transparent PNGs
-  await guild.stickers.fetch();
-  const stickerTargets = [
-    { name: 'TikTok', tags: 'tiktok' },
-    { name: 'Instagram', tags: 'instagram' },
-    { name: 'TwitterX', tags: 'twitter' },
-    { name: 'YouTube', tags: 'youtube' },
-    { name: 'Discord', tags: 'discord' }
-  ];
-  for (const st of stickerTargets) {
-    const oldSt = guild.stickers.cache.find(s => s.name === st.name);
-    if (oldSt) await oldSt.delete('Refresh transparent sticker').catch(() => {});
-    await guild.stickers.create({
-      file: path.join(ICONS_DIR, `${st.name}.png`),
-      name: st.name,
-      tags: st.tags,
-      description: `Official ${st.name} Logo`
-    }).catch(() => {});
-  }
+  const chk = emojiMap['CheckBlack'] || '✅';
+  const ltc = emojiMap['LTC'] || '🪙';
+  const pp = emojiMap['PayPal'] || '💳';
 
   for (const item of storeChannels) {
     const ch = guild.channels.cache.find(c => c.name.includes(item.match));
     if (!ch) continue;
 
-    // Wipe existing messages in store channel
     const oldMsgs = await ch.messages.fetch({ limit: 15 });
     for (const [, m] of oldMsgs) await m.delete().catch(() => {});
 
-    const emojiObj = item.emojiKey ? guild.emojis.cache.find(e => e.name === item.emojiKey) : null;
-    const iconStr = emojiObj ? `<:${emojiObj.name}:${emojiObj.id}>` : (item.emojiFallback || '💎');
+    const iconStr = item.emojiKey && emojiMap[item.emojiKey] ? emojiMap[item.emojiKey] : (item.emojiFallback || '💎');
     const thumbFile = item.emojiKey && fs.existsSync(path.join(ICONS_DIR, `${item.emojiKey}.png`))
       ? path.join(ICONS_DIR, `${item.emojiKey}.png`)
       : MOZZEX_LOGO;
@@ -349,11 +275,14 @@ client.once('ready', async () => {
 
     const desc =
       `## ${iconStr}  **${item.title}**  ${iconStr}\n` +
-      item.bullets.map(b => `> - ${b}`).join('\n') +
-      `\n\n### 💲 **PRICING**\n` +
+      `\`-\` Fast Delivery Guaranteed ${chk}\n` +
+      `\`-\` Warranty & Refill Included ${chk}\n` +
+      `\`-\` ${item.line3} ${chk}\n` +
+      `\`-\` Accepting LTC ${ltc} , PayPal ${pp} and Card 💳\n\n` +
+      `### 💲 **PRICING**\n` +
       item.prices.map(p => `> ${p}`).join('\n') +
-      `\n> *Need custom amounts or bulk? Open a ticket!*` +
-      `\n\n**To Buy:** <#${TICKET_CHANNEL_ID}>`;
+      `\n> *Need custom amounts or bulk? Open a ticket!*\n\n` +
+      `**To Buy:** <#${TICKET_CHANNEL_ID}>`;
 
     const embed = new EmbedBuilder()
       .setColor(item.color)
@@ -361,33 +290,28 @@ client.once('ready', async () => {
       .setThumbnail(`attachment://${thumbName}`)
       .setFooter({ text: '©Mozzex Services. All Rights Reserved.\nT&C Apply*' });
 
-    // Use Webhook like Zylgmart ("ZM | NETFLIX" -> "MZ | TIKTOK")
     try {
       const hooks = await ch.fetchWebhooks();
       let hook = hooks.find(h => h.name === item.webhookName);
       if (!hook) {
-        hook = await ch.createWebhook({
-          name: item.webhookName,
-          avatar: MOZZEX_LOGO
-        });
+        hook = await ch.createWebhook({ name: item.webhookName, avatar: MOZZEX_LOGO });
       }
       await hook.send({
         username: item.webhookName,
         embeds: [embed],
         files: [new AttachmentBuilder(thumbFile, { name: thumbName })]
       });
-      console.log(`✅ Posted Zylgmart-style webhook embed in #${ch.name}`);
+      console.log(`✅ Updated #${ch.name} (${iconStr})`);
     } catch (err) {
-      // Fallback to bot send if webhook limit hit
       await ch.send({
         embeds: [embed],
         files: [new AttachmentBuilder(thumbFile, { name: thumbName })]
       });
-      console.log(`✅ Posted Zylgmart-style bot embed in #${ch.name}`);
+      console.log(`✅ Updated #${ch.name} via bot`);
     }
   }
 
-  console.log('\n🎉 ALL 15 STORE CHANNELS UPGRADED TO ZYLGMART STYLE!');
+  console.log('\n🎉 ALL CHANNELS UPDATED WITH EXACT PRICES, ZYLGMART BULLETS & WORKING EMOJIS!');
   process.exit(0);
 });
 
