@@ -26,9 +26,9 @@ const storeChannels = [
       'Accepting Crypto (0% Fee), PayPal & Card'
     ],
     prices: [
-      '**Followers:** `1K` (€4.99) • `2.5K` (€10.99) • `5K` (€19.99) • `10K` (€36.99)',
-      '**Likes:** `1K` (€2.49) • `5K` (€8.99) • `10K` (€15.99) • `25K` (€34.99)',
-      '**Views:** `10K` (€1.99) • `50K` (€5.99) • `100K` (€9.99) • `500K` (€39.99)'
+      '**1K Followers:** `€4.99` *(Per 1K)*',
+      '**1K Likes:** `€2.49` *(Per 1K)*',
+      '**10K Views:** `€1.99` *(Per 10K)*'
     ]
   },
   {
@@ -44,9 +44,9 @@ const storeChannels = [
       'Accepting Crypto (0% Fee), PayPal & Card'
     ],
     prices: [
-      '**Followers:** `1K` (€3.99) • `2.5K` (€8.99) • `5K` (€16.99) • `10K` (€29.99)',
-      '**Likes:** `1K` (€1.99) • `5K` (€7.49) • `10K` (€13.99) • `25K` (€29.99)',
-      '**Reels / Views:** `10K` (€2.49) • `50K` (€8.99) • `100K` (€14.99) • `500K` (€49.99)'
+      '**1K Followers:** `€3.99` *(Per 1K)*',
+      '**1K Likes:** `€1.99` *(Per 1K)*',
+      '**10K Reels / Views:** `€2.49` *(Per 10K)*'
     ]
   },
   {
@@ -62,9 +62,9 @@ const storeChannels = [
       'Accepting Crypto (0% Fee), PayPal & Card'
     ],
     prices: [
-      '**Followers:** `1K` (€6.99) • `2.5K` (€15.99) • `5K` (€29.99) • `10K` (€54.99)',
-      '**Post Likes:** `1K` (€3.49) • `2.5K` (€7.99) • `5K` (€14.99) • `10K` (€26.99)',
-      '**Views:** `10K` (€2.49) • `50K` (€9.99) • `100K` (€17.99) • `500K` (€69.99)'
+      '**1K Followers:** `€6.99` *(Per 1K)*',
+      '**1K Post Likes:** `€3.49` *(Per 1K)*',
+      '**10K Views:** `€2.49` *(Per 10K)*'
     ]
   },
   {
@@ -191,8 +191,7 @@ const storeChannels = [
     prices: [
       '**1K Subreddit Members:** `€19.99`',
       '**1K Profile Followers:** `€19.99`',
-      '**100 Post / Comment Upvotes:** `€7.99`',
-      '**500 Post / Comment Upvotes:** `€22.99`'
+      '**100 Post / Comment Upvotes:** `€7.99`'
     ]
   },
   {
@@ -301,6 +300,37 @@ client.once('ready', async () => {
   if (!guild) process.exit(1);
 
   await guild.emojis.fetch();
+  // Refresh all 13 emojis with borderless transparent PNGs
+  const brandKeys = ['TikTok','Instagram','TwitterX','YouTube','Telegram','Twitch','Facebook','Threads','Snapchat','Reddit','LinkedIn','Spotify','Discord'];
+  for (const key of brandKeys) {
+    const oldEmoji = guild.emojis.cache.find(e => e.name === key);
+    if (oldEmoji) await oldEmoji.delete('Refresh transparent icon').catch(() => {});
+    const filePath = path.join(ICONS_DIR, `${key}.png`);
+    if (fs.existsSync(filePath)) {
+      await guild.emojis.create({ attachment: filePath, name: key }).catch(() => {});
+    }
+  }
+  await guild.emojis.fetch();
+
+  // Refresh top 5 stickers with borderless transparent PNGs
+  await guild.stickers.fetch();
+  const stickerTargets = [
+    { name: 'TikTok', tags: 'tiktok' },
+    { name: 'Instagram', tags: 'instagram' },
+    { name: 'TwitterX', tags: 'twitter' },
+    { name: 'YouTube', tags: 'youtube' },
+    { name: 'Discord', tags: 'discord' }
+  ];
+  for (const st of stickerTargets) {
+    const oldSt = guild.stickers.cache.find(s => s.name === st.name);
+    if (oldSt) await oldSt.delete('Refresh transparent sticker').catch(() => {});
+    await guild.stickers.create({
+      file: path.join(ICONS_DIR, `${st.name}.png`),
+      name: st.name,
+      tags: st.tags,
+      description: `Official ${st.name} Logo`
+    }).catch(() => {});
+  }
 
   for (const item of storeChannels) {
     const ch = guild.channels.cache.find(c => c.name.includes(item.match));
@@ -322,6 +352,7 @@ client.once('ready', async () => {
       item.bullets.map(b => `> - ${b}`).join('\n') +
       `\n\n### 💲 **PRICING**\n` +
       item.prices.map(p => `> ${p}`).join('\n') +
+      `\n> *Need custom amounts or bulk? Open a ticket!*` +
       `\n\n**To Buy:** <#${TICKET_CHANNEL_ID}>`;
 
     const embed = new EmbedBuilder()
